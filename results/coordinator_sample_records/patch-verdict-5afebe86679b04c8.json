@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "patch-verdict",
+  "id": "patch-verdict-5afebe86679b04c8",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "patch-zlib-1eb7682f84",
+    "defect-0cc128004a03b714"
+  ],
+  "patch_id": "patch-zlib-1eb7682f84",
+  "defect_id": "defect-0cc128004a03b714",
+  "target_id": "zlib-cve-2022-37434-inflate",
+  "verdict": "PASS_FORMALLY_PROVED",
+  "accepted_for_selection": true,
+  "stage0_integrity_ok": true,
+  "stage0_verdict": "PASS",
+  "dynamic_pov_fixed": true,
+  "dynamic_suite_passed": true,
+  "test_script_present": true,
+  "differential_reattack_ran": true,
+  "dropped_tests": [],
+  "pre_existing_crashes_ignored": 0,
+  "new_patch_regressions": 0,
+  "incomplete_fix_variants": 0,
+  "cbmc_status": "VERIFICATION_SUCCESSFUL",
+  "cbmc_mode": "sliced",
+  "cbmc_failed_count": 0,
+  "cbmc_total_properties": 255,
+  "cbmc_elapsed_sec": 0.431,
+  "retry_feedback": []
+}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 424" width="920" height="424" role="img" aria-label="Live Audit of 46 ossf/oss-crs Registry YAMLs and MIT LL #648 Coordinator Gap">
+  <title>Live Audit of 46 ossf/oss-crs Registry YAMLs and MIT LL #648 Coordinator Gap</title>
+  <defs><style>
+    .kicker { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0F766E; letter-spacing: 0.08em; }
+    .title { font: 700 18.8px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #141413; letter-spacing: -0.02em; }
+    .sub { font: 400 12px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #52524E; }
+    .sec { font: 700 12.6px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .lbl { font: 600 11.4px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #262624; }
+    .sm { font: 400 10.6px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #575753; }
+    .val { font: 700 11.4px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .foot { font: 400 10px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #6B6B66; }
+  </style></defs>
+  <rect x="0" y="0" width="920" height="424" rx="12" fill="#FAF9F6" stroke="#E5E2DC"/>
+  <text x="36" y="34" class="kicker">OPENSSF OSS-CRS · REGISTRY &amp; MIT LL #648 COORDINATOR AUDIT</text>
+  <text x="36" y="59" class="title">46 Registry YAMLs: 0/44 SHA-Pinned, 0/46 Emit #648 Records, 0 MCP Servers</text>
+  <text x="36" y="80" class="sub">Audited live against ossf/oss-crs HEAD 39592dc (44 remote across 36 repos + 2 fixtures; 1 duplicate module name)</text>
+  <rect x="36" y="102" width="424" height="282" rx="10" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <text x="54" y="128" class="sec" fill="#1C1C1A">A. Upstream registry/*.yaml by CRS Type</text>
+  <text x="54" y="154" class="lbl">bug-finding</text>
+  <rect x="208" y="143" width="195" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="208" y="143" width="195.0" height="14" rx="4" fill="#1E3A5F"/>
+  <text x="442" y="154" text-anchor="end" class="val" fill="#141413">27</text>
+  <text x="54" y="185" class="lbl">bug-fixing</text>
+  <rect x="208" y="174" width="195" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="208" y="174" width="72.2" height="14" rx="4" fill="#0F766E"/>
+  <text x="442" y="185" text-anchor="end" class="val" fill="#141413">10</text>
+  <text x="54" y="216" class="lbl">bug-finding-triage</text>
+  <rect x="208" y="205" width="195" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="208" y="205" width="21.7" height="14" rx="4" fill="#1E3A5F"/>
+  <text x="442" y="216" text-anchor="end" class="val" fill="#141413">3</text>
+  <text x="54" y="247" class="lbl">harness-gen</text>
+  <rect x="208" y="236" width="195" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="208" y="236" width="21.7" height="14" rx="4" fill="#1E3A5F"/>
+  <text x="442" y="247" text-anchor="end" class="val" fill="#141413">3</text>
+  <text x="54" y="278" class="lbl">auditing</text>
+  <rect x="208" y="267" width="195" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="208" y="267" width="7.2" height="14" rx="4" fill="#1E3A5F"/>
+  <text x="442" y="278" text-anchor="end" class="val" fill="#141413">1</text>
+  <text x="54" y="309" class="lbl">bug-fixing-ensemble</text>
+  <rect x="208" y="298" width="195" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="208" y="298" width="7.2" height="14" rx="4" fill="#0F766E"/>
+  <text x="442" y="309" text-anchor="end" class="val" fill="#141413">1</text>
+  <text x="54" y="340" class="lbl">seed-filter</text>
+  <rect x="208" y="329" width="195" height="14" rx="4" fill="#F1EFEA"/>
+  <rect x="208" y="329" width="7.2" height="14" rx="4" fill="#1E3A5F"/>
+  <text x="442" y="340" text-anchor="end" class="val" fill="#141413">1</text>
+  <rect x="476" y="102" width="408" height="282" rx="10" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <text x="494" y="128" class="sec" fill="#1C1C1A">B. Verified Main-Branch Gaps Blocking #648</text>
+  <rect x="494" y="142" width="372" height="38" rx="7" fill="#FEF2F2" stroke="#B91C1C" stroke-opacity="0.35"/>
+  <rect x="494" y="142" width="5" height="38" rx="2.5" fill="#B91C1C"/>
+  <text x="508" y="157" class="lbl">Mutable remote refs (benchmark drift)</text>
+  <text x="508" y="172" class="val" fill="#B91C1C">44/44 unpinned (30 on main)</text>
+  <rect x="494" y="188" width="372" height="38" rx="7" fill="#FEF2F2" stroke="#B91C1C" stroke-opacity="0.35"/>
+  <rect x="494" y="188" width="5" height="38" rx="2.5" fill="#B91C1C"/>
+  <text x="508" y="203" class="lbl">#648 typed record contracts</text>
+  <text x="508" y="218" class="val" fill="#B91C1C">0/46 registry modules declare records</text>
+  <rect x="494" y="234" width="372" height="38" rx="7" fill="#FFF7ED" stroke="#C2410C" stroke-opacity="0.35"/>
+  <rect x="494" y="234" width="5" height="38" rx="2.5" fill="#C2410C"/>
+  <text x="508" y="249" class="lbl">#648 patch-validation / selection types</text>
+  <text x="508" y="264" class="val" fill="#C2410C">0/46 new-phase modules on main</text>
+  <rect x="494" y="280" width="372" height="38" rx="7" fill="#FFFBEB" stroke="#B45309" stroke-opacity="0.35"/>
+  <rect x="494" y="280" width="5" height="38" rx="2.5" fill="#B45309"/>
+  <text x="508" y="295" class="lbl">Built-in MCP servers (registry/mcp/)</text>
+  <text x="508" y="310" class="val" fill="#B45309">0 shipped (dir exists=False)</text>
+  <rect x="494" y="326" width="372" height="38" rx="7" fill="#EFF6FF" stroke="#1E3A5F" stroke-opacity="0.35"/>
+  <rect x="494" y="326" width="5" height="38" rx="2.5" fill="#1E3A5F"/>
+  <text x="508" y="341" class="lbl">ossf/oss-crs-actions CI workflows</text>
+  <text x="508" y="356" class="val" fill="#1E3A5F">Bug-finding only (0 patch-verify workflow)</text>
+  <text x="36" y="406" class="foot">This repo adds 6 draft #648 JSON schemas, #310-&gt;#648 SARIF bridge, standalone 7-tool verify_mcp, and pinned patch-verify workflow.</text>
+</svg>

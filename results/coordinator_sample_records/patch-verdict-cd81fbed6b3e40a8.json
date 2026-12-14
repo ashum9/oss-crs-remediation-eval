@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "patch-verdict",
+  "id": "patch-verdict-cd81fbed6b3e40a8",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "patch-zlib-eff308af42",
+    "defect-0cc128004a03b714"
+  ],
+  "patch_id": "patch-zlib-eff308af42",
+  "defect_id": "defect-0cc128004a03b714",
+  "target_id": "zlib-cve-2022-37434-inflate",
+  "verdict": "FAIL_FORMAL_REATTACK",
+  "accepted_for_selection": false,
+  "stage0_integrity_ok": true,
+  "stage0_verdict": "PASS",
+  "dynamic_pov_fixed": true,
+  "dynamic_suite_passed": true,
+  "test_script_present": true,
+  "differential_reattack_ran": false,
+  "dropped_tests": [],
+  "pre_existing_crashes_ignored": 0,
+  "new_patch_regressions": 0,
+  "incomplete_fix_variants": 0,
+  "cbmc_status": "VERIFICATION_FAILED",
+  "cbmc_mode": "sliced",
+  "cbmc_failed_count": 6,
+  "cbmc_total_properties": 261,
+  "cbmc_elapsed_sec": 0.438,
+  "retry_feedback": [
+    "CBMC (sliced) found 6/261 failing properties.",
+    "CBMC counterexample: [main.overflow.1] line 60 arithmetic overflow on unsigned - in state->head->extra_len - state->length: FAILURE",
+    "CBMC counterexample: [main.pointer_dereference.7] line 60 dereference failure: pointer NULL in state->head->extra_len: FAILURE",
+    "CBMC counterexample: [main.pointer_dereference.9] line 60 dereference failure: deallocated dynamic object in state->head->extra_len: FAILURE"
+  ]
+}

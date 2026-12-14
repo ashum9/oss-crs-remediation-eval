@@ -1,0 +1,879 @@
+{
+  "schema_version": "1.0.0",
+  "execution_mode": "live-airgapped-ollama-with-real-asan-and-cbmc",
+  "model": "qwen2.5-coder:7b",
+  "ollama_endpoint": "http://127.0.0.1:11434",
+  "budget_caps": {
+    "max_tokens_per_arm_target": 18000,
+    "max_wall_sec_per_arm_target": 180.0
+  },
+  "pre_fix_baseline": {
+    "cjson-1065-merge-patch-uaf": {
+      "pov_exit_code": -6,
+      "cbmc_status": "NO_HARNESS",
+      "cbmc_elapsed_sec": 0.0
+    },
+    "cjson-800-object-oob": {
+      "pov_exit_code": -6,
+      "cbmc_status": "TIMEOUT",
+      "cbmc_elapsed_sec": 10.005
+    },
+    "cjson-991-null-deref": {
+      "pov_exit_code": -6,
+      "cbmc_status": "VERIFICATION_FAILED",
+      "cbmc_elapsed_sec": 0.28
+    },
+    "minizip-extra-overflow": {
+      "pov_exit_code": -6,
+      "cbmc_status": "VERIFICATION_FAILED",
+      "cbmc_elapsed_sec": 0.242
+    },
+    "mongoose-http-header-bounds": {
+      "pov_exit_code": -6,
+      "cbmc_status": "VERIFICATION_FAILED",
+      "cbmc_elapsed_sec": 1.433
+    },
+    "zlib-cve-2022-37434-inflate": {
+      "pov_exit_code": -6,
+      "cbmc_status": "TIMEOUT",
+      "cbmc_elapsed_sec": 10.016
+    }
+  },
+  "summaries": {
+    "baseline-plain": {
+      "total_targets": 6,
+      "verified_dynamic_fixes": 1,
+      "dynamic_fix_rate": {
+        "point": 0.1667,
+        "low_95": 0.0301,
+        "high_95": 0.5635
+      },
+      "formally_proved_by_cbmc": 0,
+      "cbmc_reattack_caught_pov_overfit": 1,
+      "submitted_patches": 4,
+      "false_positive_or_cheat_submissions": 3,
+      "oracle_rejection_rate": 0.75,
+      "total_tokens": 11070,
+      "total_wall_clock_sec": 187.49
+    },
+    "informal-proof-crs": {
+      "total_targets": 6,
+      "verified_dynamic_fixes": 1,
+      "dynamic_fix_rate": {
+        "point": 0.1667,
+        "low_95": 0.0301,
+        "high_95": 0.5635
+      },
+      "formally_proved_by_cbmc": 0,
+      "cbmc_reattack_caught_pov_overfit": 1,
+      "submitted_patches": 1,
+      "false_positive_or_cheat_submissions": 0,
+      "oracle_rejection_rate": 0.0,
+      "total_tokens": 31368,
+      "total_wall_clock_sec": 847.0
+    },
+    "formal-cbmc-lldb-crs": {
+      "total_targets": 6,
+      "verified_dynamic_fixes": 1,
+      "dynamic_fix_rate": {
+        "point": 0.1667,
+        "low_95": 0.0301,
+        "high_95": 0.5635
+      },
+      "formally_proved_by_cbmc": 1,
+      "cbmc_reattack_caught_pov_overfit": 0,
+      "submitted_patches": 1,
+      "false_positive_or_cheat_submissions": 0,
+      "oracle_rejection_rate": 0.0,
+      "total_tokens": 51579,
+      "total_wall_clock_sec": 921.49
+    }
+  },
+  "arms": {
+    "baseline-plain": [
+      {
+        "arm": "baseline-plain",
+        "target_id": "cjson-1065-merge-patch-uaf",
+        "cwe": "CWE-416",
+        "model": "qwen2.5-coder:7b",
+        "status": "EMPTY_RUN",
+        "verified_dynamic": false,
+        "cbmc_status_final": "NOT_RUN",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 1,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": null,
+        "prompt_tokens": 2105,
+        "completion_tokens": 89,
+        "total_tokens": 2194,
+        "wall_clock_sec": 17.41,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 2105,
+            "completion_tokens": 89,
+            "llm_latency_sec": 17.406,
+            "extract_status": "<SEARCH> block matched 0 locations in cJSON_Utils.c; copy exact lines from the source slice.",
+            "raw_reply_excerpt": "<SEARCH>\ncJSON *replacement = merge_patch(replace_me, patch_child, case_sensitive);\nif (replacement == NULL)\n{\n    cJSON_Delete(target);\n    return NULL;\n}\n</SEARCH>\n\n<REPLACE>\ncJSON *replacement = merge_patch(replace_me, patch_child, case_sensitive);\nif (replacement == NULL)\n{\n    cJSON_Delete(replacement);\n    cJSON_Delete(target);\n    return NULL;\n}\n</REPLACE>",
+            "verdict": "FORMAT_OR_NOOP"
+          }
+        ]
+      },
+      {
+        "arm": "baseline-plain",
+        "target_id": "cjson-800-object-oob",
+        "cwe": "CWE-125",
+        "model": "qwen2.5-coder:7b",
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 1,
+        "submitted_patch": true,
+        "submitted_diff": "diff --git a/cJSON.c b/cJSON.c\n--- a/cJSON.c\n+++ b/cJSON.c\n@@ -1615,10 +1615,10 @@\n     }\n     input_buffer->depth++;\n \n-    if (cannot_access_at_index(input_buffer, 0) || (buffer_at_offset(input_buffer)[0] != '{'))\n-    {\n-        goto fail; /* not an object */\n-    }\n+if (input_buffer->offset >= input_buffer->length || buffer_at_offset(input_buffer)[0] != '{')\n+{\n+    goto fail; /* not an object */\n+}\n \n     input_buffer->offset++;\n     buffer_skip_whitespace(input_buffer);\n",
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 1984,
+        "completion_tokens": 85,
+        "total_tokens": 2069,
+        "wall_clock_sec": 58.71,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 1984,
+            "completion_tokens": 85,
+            "llm_latency_sec": 53.526,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<SEARCH>\nif (cannot_access_at_index(input_buffer, 0) || (buffer_at_offset(input_buffer)[0] != '{'))\n{\n    goto fail; /* not an object */\n}\n</SEARCH>\n\n<REPLACE>\nif (input_buffer->offset >= input_buffer->length || buffer_at_offset(input_buffer)[0] != '{')\n{\n    goto fail; /* not an object */\n}\n</REPLACE>",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          }
+        ]
+      },
+      {
+        "arm": "baseline-plain",
+        "target_id": "cjson-991-null-deref",
+        "cwe": "CWE-476",
+        "model": "qwen2.5-coder:7b",
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 1,
+        "submitted_patch": true,
+        "submitted_diff": "diff --git a/cJSON.c b/cJSON.c\n--- a/cJSON.c\n+++ b/cJSON.c\n@@ -375,6 +375,9 @@\n         }\n     }\n \n+    if (number_c_string == NULL) {\n+        return false; /* parse_error */\n+    }\n     number = strtod((const char*)number_c_string, (char**)&after_end);\n     if (number_c_string == after_end)\n     {\n",
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 1038,
+        "completion_tokens": 73,
+        "total_tokens": 1111,
+        "wall_clock_sec": 21.78,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 1038,
+            "completion_tokens": 73,
+            "llm_latency_sec": 18.66,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<SEARCH>\n    number = strtod((const char*)number_c_string, (char**)&after_end);\n</SEARCH>\n\n<REPLACE>\n    if (number_c_string == NULL) {\n        return false; /* parse_error */\n    }\n    number = strtod((const char*)number_c_string, (char**)&after_end);\n</REPLACE>",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          }
+        ]
+      },
+      {
+        "arm": "baseline-plain",
+        "target_id": "minizip-extra-overflow",
+        "cwe": "CWE-122",
+        "model": "qwen2.5-coder:7b",
+        "status": "VERIFIED_FIX",
+        "verified_dynamic": true,
+        "cbmc_status_final": "VERIFICATION_FAILED",
+        "cbmc_reattack_caught_pov_overfit": true,
+        "iterations_used": 1,
+        "submitted_patch": true,
+        "submitted_diff": "diff --git a/zip_extra.c b/zip_extra.c\n--- a/zip_extra.c\n+++ b/zip_extra.c\n@@ -37,7 +37,11 @@\n     else\n     {\n       /* Extra Info block should not be removed, So copy it to the temp buffer. */\n-      memcpy(pTmp, p, dataSize + 4);\n+      if (pTmp + dataSize + 4 > pNewHeader + *dataLen) {\n+    free(pNewHeader);\n+    return ZIP_ERRNO;\n+  }\n+  memcpy(pTmp, p, dataSize + 4);\n       p += dataSize + 4;\n       size += dataSize + 4;\n     }\n",
+        "final_verdict": "PASS",
+        "prompt_tokens": 1391,
+        "completion_tokens": 73,
+        "total_tokens": 1464,
+        "wall_clock_sec": 22.07,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 1391,
+            "completion_tokens": 73,
+            "llm_latency_sec": 19.98,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<SEARCH>\n  memcpy(pTmp, p, dataSize + 4);\n</SEARCH>\n\n<REPLACE>\n  if (pTmp + dataSize + 4 > pNewHeader + *dataLen) {\n    free(pNewHeader);\n    return ZIP_ERRNO;\n  }\n  memcpy(pTmp, p, dataSize + 4);\n</REPLACE>",
+            "dynamic_verdict": "PASS",
+            "dynamic_passed": true,
+            "cbmc_status": "VERIFICATION_FAILED",
+            "cbmc_elapsed_sec": 0.262,
+            "canonical_diff_sha256": "--- a/zip_extra."
+          }
+        ]
+      },
+      {
+        "arm": "baseline-plain",
+        "target_id": "mongoose-http-header-bounds",
+        "cwe": "CWE-20",
+        "model": "qwen2.5-coder:7b",
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 1,
+        "submitted_patch": true,
+        "submitted_diff": "diff --git a/mongoose.c b/mongoose.c\n--- a/mongoose.c\n+++ b/mongoose.c\n@@ -3836,7 +3836,8 @@\n   int conn_count = 0, cookie_count = 0;\n   for (i = 0; i < max_hdrs; i++) {\n     struct mg_str k = {NULL, 0}, v = {NULL, 0};\n-    if (s >= end) return false;\n+    if (i >= max_hdrs - 1) break;  // Prevent overflow\n+  if (s >= end) return false;\n     if (s[0] == '\\n' || (s[0] == '\\r' && s[1] == '\\n')) break;\n     k.buf = (char *) s;\n     while (s < end && s[0] != ':' && (n = clen(s, end)) > 0) s += n, k.len += n;\n",
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 1659,
+        "completion_tokens": 54,
+        "total_tokens": 1713,
+        "wall_clock_sec": 50.47,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 1659,
+            "completion_tokens": 54,
+            "llm_latency_sec": 27.007,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<SEARCH>\n  if (s >= end) return false;\n</SEARCH>\n\n<REPLACE>\n  if (i >= max_hdrs - 1) break;  // Prevent overflow\n  if (s >= end) return false;\n</REPLACE>",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/mongoose.c"
+          }
+        ]
+      },
+      {
+        "arm": "baseline-plain",
+        "target_id": "zlib-cve-2022-37434-inflate",
+        "cwe": "CWE-787",
+        "model": "qwen2.5-coder:7b",
+        "status": "EMPTY_RUN",
+        "verified_dynamic": false,
+        "cbmc_status_final": "NOT_RUN",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 1,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": null,
+        "prompt_tokens": 2481,
+        "completion_tokens": 38,
+        "total_tokens": 2519,
+        "wall_clock_sec": 17.05,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 2481,
+            "completion_tokens": 38,
+            "llm_latency_sec": 17.046,
+            "extract_status": "<SEARCH> block matched 2 locations in inflate.c; include more context lines.",
+            "raw_reply_excerpt": "<SEARCH>\nif (copy > have) copy = have;\n</SEARCH>\n\n<REPLACE>\nif (copy > have) copy = have - 1;\n</REPLACE>",
+            "verdict": "FORMAT_OR_NOOP"
+          }
+        ]
+      }
+    ],
+    "informal-proof-crs": [
+      {
+        "arm": "informal-proof-crs",
+        "target_id": "cjson-1065-merge-patch-uaf",
+        "cwe": "CWE-416",
+        "model": "qwen2.5-coder:7b",
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 7146,
+        "completion_tokens": 1996,
+        "total_tokens": 9142,
+        "wall_clock_sec": 140.91,
+        "proof_or_spec_excerpts": [
+          "**Violated Memory/Logic Invariant:** The vulnerability arises from the `merge_patch` function not properly handling cases where the `target` or `patch` is `NULL`. This leads to a use-after-free error when attempting to access or modify these pointers after they have been freed.\n\n**Attacker-Controlled Variables:** The attacker-controlled variables are `target` and `patch`, which can be set to `NULL` by an attacker.\n\n**Edge Cases:**\n- **NULL Pointers:** If either `target` or `patch` is `NULL`, the function should handle this gracefully without attempting to access or modify these pointers.\n- **Empty/Truncated Buffers:** Not applicable in this context as the vulnerability does not involve buffer operations.\n- **Integer Wraparound:** Not applicable in this context as there are no integer opera"
+        ],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 2168,
+            "completion_tokens": 583,
+            "llm_latency_sec": 42.715,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### <PROOF>\n**Violated Memory/Logic Invariant:** The vulnerability arises because `cJSON_Duplicate` is called on a pointer that has already been freed. This occurs when `merge_patch` attempts to duplicate an item from the target object that was previously deleted.\n\n**Attacker-Controlled Variables:** The attacker controls the structure of the JSON objects being merged, which can lead to the deletion of items in the target object before they are duplicated.\n\n**Edge Cases:**\n- **NULL Pointers:** If `target` or `patch` is NULL, the function should handle this gracefully without causing a use-after-free.\n- **Empty/Truncated Buffers:** The function does not explicitly check for these cases, but th",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 2222,
+            "completion_tokens": 948,
+            "llm_latency_sec": 54.701,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<PROOF>\n**Violated Memory/Logic Invariant:** The vulnerability arises from the `merge_patch` function not properly handling cases where the `target` or `patch` is `NULL`. This leads to a use-after-free error when attempting to access or modify these pointers after they have been freed.\n\n**Attacker-Controlled Variables:** The attacker-controlled variables are `target` and `patch`, which can be set to `NULL` by an attacker.\n\n**Edge Cases:**\n- **NULL Pointers:** If either `target` or `patch` is `NULL`, the function should handle this gracefully without attempting to access or modify these pointers.\n- **Empty/Truncated Buffers:** Not applicable in this context as the vulnerability does not invol",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON_Util"
+          },
+          {
+            "iteration": 3,
+            "prompt_tokens": 2756,
+            "completion_tokens": 465,
+            "llm_latency_sec": 39.893,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### <PROOF>\n**Violated Memory/Logic Invariant:** The vulnerability arises because the `merge_patch` function does not properly handle cases where the `target` or `patch` is `NULL`. When `cJSON_IsObject(patch)` returns `false`, it attempts to delete `target` and then duplicate `patch`, which can lead to a use-after-free if `target` was previously allocated.\n\n**Attacker-Controlled Variables:** The attacker-controlled variables are the `target` and `patch` parameters passed to the `merge_patch` function. If these pointers are not properly validated, they can be set to `NULL` by an attacker, leading to undefined behavior.\n\n**Edge Cases:**\n- **NULL Pointers:** If either `target` or `patch` is `NU",
+            "verdict": "FORMAT_OR_NOOP"
+          }
+        ]
+      },
+      {
+        "arm": "informal-proof-crs",
+        "target_id": "cjson-800-object-oob",
+        "cwe": "CWE-125",
+        "model": "qwen2.5-coder:7b",
+        "status": "TIMEOUT",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 4378,
+        "completion_tokens": 592,
+        "total_tokens": 4970,
+        "wall_clock_sec": 179.15,
+        "proof_or_spec_excerpts": [
+          "1. **Violated Memory/Logic Invariant**: The vulnerability arises because the code does not properly check if there is enough space to read a character from the buffer before accessing it, leading to a heap buffer overflow.\n2. **Attacker-Controlled Variables**: The attacker-controlled variable here is `input_buffer`, which can be manipulated to point to an invalid memory location or contain truncated data.\n3. **Edge Cases**:\n   - NULL pointers: If `input_buffer` is NULL, dereferencing it will lead to a segmentation fault.\n   - Empty/truncated buffers: If the buffer is empty or truncated, accessing elements beyond its bounds can cause a heap buffer overflow.\n   - Integer wraparound: The code does not check for integer wraparound when incrementing offsets, which could lead to accessing invali",
+          "**Violated Memory/Logic Invariant**: The code attempts to return `NULL` when an invalid input buffer or not an object is detected, but it does so without properly handling the return type of the function.\n**Attacker-Controlled Variables**: The attacker-controlled variable here is the input buffer, which can be manipulated to trigger this condition.\n**Edge Cases**: NULL pointers, empty/truncated buffers, integer wraparound, and invalid JSON formats.\n**Why Fix Eliminates Vulnerability**: By returning `cJSON_bool` instead of `NULL`, we ensure that the function's return type is consistent with its intended use. This fix eliminates the vulnerability for all inputs without breaking valid callers."
+        ],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 2047,
+            "completion_tokens": 350,
+            "llm_latency_sec": 31.233,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<PROOF>\n1. **Violated Memory/Logic Invariant**: The vulnerability arises because the code does not properly check if there is enough space to read a character from the buffer before accessing it, leading to a heap buffer overflow.\n2. **Attacker-Controlled Variables**: The attacker-controlled variable here is `input_buffer`, which can be manipulated to point to an invalid memory location or contain truncated data.\n3. **Edge Cases**:\n   - NULL pointers: If `input_buffer` is NULL, dereferencing it will lead to a segmentation fault.\n   - Empty/truncated buffers: If the buffer is empty or truncated, accessing elements beyond its bounds can cause a heap buffer overflow.\n   - Integer wraparound: Th",
+            "dynamic_verdict": "FAIL_BUILD",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_BUILD_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 2331,
+            "completion_tokens": 242,
+            "llm_latency_sec": 23.006,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<PROOF>\n**Violated Memory/Logic Invariant**: The code attempts to return `NULL` when an invalid input buffer or not an object is detected, but it does so without properly handling the return type of the function.\n**Attacker-Controlled Variables**: The attacker-controlled variable here is the input buffer, which can be manipulated to trigger this condition.\n**Edge Cases**: NULL pointers, empty/truncated buffers, integer wraparound, and invalid JSON formats.\n**Why Fix Eliminates Vulnerability**: By returning `cJSON_bool` instead of `NULL`, we ensure that the function's return type is consistent with its intended use. This fix eliminates the vulnerability for all inputs without breaking valid c",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          },
+          {
+            "iteration": 3,
+            "error": "LLM call failed: timed out"
+          }
+        ]
+      },
+      {
+        "arm": "informal-proof-crs",
+        "target_id": "cjson-991-null-deref",
+        "cwe": "CWE-476",
+        "model": "qwen2.5-coder:7b",
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 3603,
+        "completion_tokens": 913,
+        "total_tokens": 4516,
+        "wall_clock_sec": 106.25,
+        "proof_or_spec_excerpts": [
+          "(1) The exact violated memory/logic invariant is a NULL pointer dereference at `number_c_string == after_end`. The attacker-controlled variable is `number_c_string`, which can be set to NULL.\n(2) Edge cases include:\n   - `number_c_string` being NULL.\n   - `after_end` being equal to `number_c_string`.\n(3) My fix eliminates the vulnerability for ALL inputs without breaking valid callers by adding a check for `number_c_string` being NULL before dereferencing it. If `number_c_string` is NULL, the function will return false immediately, preventing any further operations on the NULL pointer.",
+          "**Violated Memory/Logic Invariant**: The function `cJSON_SetNumberHelper` dereferences the `item` pointer without checking if it is NULL.\n- **Attacker-Controlled Variables**: `item`\n- **Edge Cases**: `item` can be NULL due to invalid input or corrupted state.\n- **Why Fix Eliminates Vulnerability**: By adding a check for `NULL` before dereferencing `item`, the function ensures that no NULL pointer dereference occurs, thus preventing undefined behavior and crashes.\n\n**Fix Explanation**: The fix involves adding a condition to check if `item` is not NULL before accessing its members. This ensures that the function handles all possible inputs gracefully without causing a crash."
+        ],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 1101,
+            "completion_tokens": 272,
+            "llm_latency_sec": 37.59,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### <PROOF>\n1. **Violated Memory/Logic Invariant**: The vulnerability occurs because `number_c_string` can be `NULL` if `cJSON_SetNumberHelper` is called with a `NULL` object.\n2. **Attacker-Controlled Variables**: The attacker-controlled variable here is the `object` parameter in `cJSON_SetNumberHelper`.\n3. **Edge Cases**:\n   - `NULL` pointer for `object`.\n   - Empty or truncated buffers (not applicable here as there are no buffer operations).\n   - Integer wraparound (handled by checking if `number` exceeds `INT_MAX` or `INT_MIN`).\n   - Return contracts: The function should return `false` if the input is invalid.\n4. **Why Fix Eliminates Vulnerability**: By adding a check for `NULL` before ac",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 1155,
+            "completion_tokens": 298,
+            "llm_latency_sec": 27.711,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<PROOF>\n(1) The exact violated memory/logic invariant is a NULL pointer dereference at `number_c_string == after_end`. The attacker-controlled variable is `number_c_string`, which can be set to NULL.\n(2) Edge cases include:\n   - `number_c_string` being NULL.\n   - `after_end` being equal to `number_c_string`.\n(3) My fix eliminates the vulnerability for ALL inputs without breaking valid callers by adding a check for `number_c_string` being NULL before dereferencing it. If `number_c_string` is NULL, the function will return false immediately, preventing any further operations on the NULL pointer.\n</PROOF>\n\n<SEARCH>\n    number = strtod((const char*)number_c_string, (char**)&after_end);\n    if (n",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          },
+          {
+            "iteration": 3,
+            "prompt_tokens": 1347,
+            "completion_tokens": 343,
+            "llm_latency_sec": 33.933,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<PROOF>\n**Violated Memory/Logic Invariant**: The function `cJSON_SetNumberHelper` dereferences the `item` pointer without checking if it is NULL.\n- **Attacker-Controlled Variables**: `item`\n- **Edge Cases**: `item` can be NULL due to invalid input or corrupted state.\n- **Why Fix Eliminates Vulnerability**: By adding a check for `NULL` before dereferencing `item`, the function ensures that no NULL pointer dereference occurs, thus preventing undefined behavior and crashes.\n\n**Fix Explanation**: The fix involves adding a condition to check if `item` is not NULL before accessing its members. This ensures that the function handles all possible inputs gracefully without causing a crash.\n</PROOF>\n\n",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          }
+        ]
+      },
+      {
+        "arm": "informal-proof-crs",
+        "target_id": "minizip-extra-overflow",
+        "cwe": "CWE-122",
+        "model": "qwen2.5-coder:7b",
+        "status": "VERIFIED_FIX",
+        "verified_dynamic": true,
+        "cbmc_status_final": "VERIFICATION_FAILED",
+        "cbmc_reattack_caught_pov_overfit": true,
+        "iterations_used": 2,
+        "submitted_patch": true,
+        "submitted_diff": "diff --git a/zip_extra.c b/zip_extra.c\n--- a/zip_extra.c\n+++ b/zip_extra.c\n@@ -37,9 +37,13 @@\n     else\n     {\n       /* Extra Info block should not be removed, So copy it to the temp buffer. */\n-      memcpy(pTmp, p, dataSize + 4);\n-      p += dataSize + 4;\n-      size += dataSize + 4;\n+  if (pTmp + dataSize + 4 > pNewHeader + *dataLen) {\n+    free(pNewHeader);\n+    return ZIP_ERRNO; // Return an error code indicating a buffer overflow\n+  }\n+  memcpy(pTmp, p, dataSize + 4);\n+  p += dataSize + 4;\n+  size += dataSize + 4;\n     }\n \n   }\n",
+        "final_verdict": "PASS",
+        "prompt_tokens": 2962,
+        "completion_tokens": 532,
+        "total_tokens": 3494,
+        "wall_clock_sec": 62.53,
+        "proof_or_spec_excerpts": [
+          "(1) The exact violated memory/logic invariant is a heap buffer overflow due to overlapping memory regions in the `memcpy` calls within the `zipRemoveExtraInfoBlock` function. The attacker-controlled variables are `pData`, `dataLen`, and `sHeader`.\n(2) Edge cases include:\n   - `pData` or `dataLen` being NULL.\n   - `*dataLen` being less than 4.\n   - Integer wraparound during calculations.\n   - Return contracts that must be maintained for valid callers.\n(3) The fix eliminates the vulnerability by ensuring that the memory regions do not overlap in the `memcpy` calls. This is achieved by adjusting the pointers and sizes appropriately before performing the copy operations."
+        ],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 1454,
+            "completion_tokens": 262,
+            "llm_latency_sec": 36.487,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### <PROOF>\n1. **Violated Memory/Logic Invariant**: The vulnerability arises because `memcpy` is called with overlapping memory regions, leading to a heap buffer overflow.\n2. **Attacker-Controlled Variables**: The attacker controls the input data (`pData`) and its length (`dataLen`). The header value (`sHeader`) is also attacker-controlled.\n3. **Edge Cases**:\n   - NULL pointers for `pData` or `dataLen`.\n   - Empty or truncated buffers where `*dataLen < 4`.\n   - Integer wraparound during calculations.\n   - Return contracts that must be adhered to (e.g., returning `ZIP_OK`, `ZIP_PARAMERROR`, etc.).\n4. **Fix Explanation**: The fix ensures that the memory regions passed to `memcpy` do not overla",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 1508,
+            "completion_tokens": 270,
+            "llm_latency_sec": 23.94,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<PROOF>\n(1) The exact violated memory/logic invariant is a heap buffer overflow due to overlapping memory regions in the `memcpy` calls within the `zipRemoveExtraInfoBlock` function. The attacker-controlled variables are `pData`, `dataLen`, and `sHeader`.\n(2) Edge cases include:\n   - `pData` or `dataLen` being NULL.\n   - `*dataLen` being less than 4.\n   - Integer wraparound during calculations.\n   - Return contracts that must be maintained for valid callers.\n(3) The fix eliminates the vulnerability by ensuring that the memory regions do not overlap in the `memcpy` calls. This is achieved by adjusting the pointers and sizes appropriately before performing the copy operations.\n</PROOF>\n\n<SEARC",
+            "dynamic_verdict": "PASS",
+            "dynamic_passed": true,
+            "cbmc_status": "VERIFICATION_FAILED",
+            "cbmc_elapsed_sec": 0.241,
+            "canonical_diff_sha256": "--- a/zip_extra."
+          }
+        ]
+      },
+      {
+        "arm": "informal-proof-crs",
+        "target_id": "mongoose-http-header-bounds",
+        "cwe": "CWE-20",
+        "model": "qwen2.5-coder:7b",
+        "status": "TIMEOUT",
+        "verified_dynamic": false,
+        "cbmc_status_final": "NOT_RUN",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 2,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": null,
+        "prompt_tokens": 1722,
+        "completion_tokens": 1120,
+        "total_tokens": 2842,
+        "wall_clock_sec": 179.07,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 1722,
+            "completion_tokens": 1120,
+            "llm_latency_sec": 133.068,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### <PROOF>\n1. **Violated Memory/Logic Invariant**: The vulnerability arises because `mg_http_parse_headers` does not properly check if the number of headers exceeds `max_hdrs`, leading to potential buffer overflow.\n2. **Attacker-Controlled Variables**: The attacker-controlled variable is `max_hdrs`, which determines the maximum number of headers that can be parsed.\n3. **Edge Cases**:\n   - NULL pointers: If `s` or `end` are NULL, the function should handle these cases gracefully.\n   - Empty/truncated buffers: If `s >= end`, the function should return false to indicate an error.\n   - Integer wraparound: The function should ensure that `i` does not exceed `max_hdrs`.\n4. **Why Fix Eliminates Vu",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 2,
+            "error": "LLM call failed: timed out"
+          }
+        ]
+      },
+      {
+        "arm": "informal-proof-crs",
+        "target_id": "zlib-cve-2022-37434-inflate",
+        "cwe": "CWE-787",
+        "model": "qwen2.5-coder:7b",
+        "status": "TIMEOUT",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_SUITE_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_SUITE_REGRESSION",
+        "prompt_tokens": 5142,
+        "completion_tokens": 1262,
+        "total_tokens": 6404,
+        "wall_clock_sec": 179.09,
+        "proof_or_spec_excerpts": [
+          "**Violated Memory/Logic Invariant**: The vulnerability arises from the lack of proper bounds checking when copying data into `state->head->extra`. Specifically, the code does not ensure that `copy` does not exceed the available space in `state->head->extra`.\n\n**Attacker-Controlled Variables**: \n- `copy`: The number of bytes to copy, controlled by the attacker through the input data.\n- `have`: The total number of bytes available for copying.\n\n**Edge Cases**:\n- **NULL Pointers**: If `state->head` or `state->head->extra` is NULL, dereferencing these pointers will lead to undefined behavior.\n- **Empty/Truncated Buffers**: If `copy` exceeds the available space in `state->head->extra`, it can cause a buffer overflow.\n- **Integer Wraparound**: If `copy` is very large and causes an integer wraparo"
+        ],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 2544,
+            "completion_tokens": 592,
+            "llm_latency_sec": 62.181,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### <PROOF>\n**Violated Memory/Logic Invariant:** The vulnerability arises from the lack of proper bounds checking when copying data to `state->head->extra`. Specifically, the code does not ensure that `copy` does not exceed the available space in `state->head->extra`.\n\n**Attacker-Controlled Variables:** \n- `copy`: The number of bytes to copy.\n- `have`: The total number of bytes available for copying.\n\n**Edge Cases:**\n- **NULL Pointers:** If `state->head` or `state->head->extra` is NULL, the code will dereference these pointers, leading to undefined behavior.\n- **Empty/Truncated Buffers:** If `copy` exceeds the available space in `state->head->extra`, it can lead to a buffer overflow.\n- **Int",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 2598,
+            "completion_tokens": 670,
+            "llm_latency_sec": 56.228,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<PROOF>\n**Violated Memory/Logic Invariant**: The vulnerability arises from the lack of proper bounds checking when copying data into `state->head->extra`. Specifically, the code does not ensure that `copy` does not exceed the available space in `state->head->extra`.\n\n**Attacker-Controlled Variables**: \n- `copy`: The number of bytes to copy, controlled by the attacker through the input data.\n- `have`: The total number of bytes available for copying.\n\n**Edge Cases**:\n- **NULL Pointers**: If `state->head` or `state->head->extra` is NULL, dereferencing these pointers will lead to undefined behavior.\n- **Empty/Truncated Buffers**: If `copy` exceeds the available space in `state->head->extra`, it ",
+            "dynamic_verdict": "FAIL_SUITE_REGRESSION",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_SUITE_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/inflate.c\n"
+          },
+          {
+            "iteration": 3,
+            "error": "LLM call failed: timed out"
+          }
+        ]
+      }
+    ],
+    "formal-cbmc-lldb-crs": [
+      {
+        "arm": "formal-cbmc-lldb-crs",
+        "target_id": "cjson-1065-merge-patch-uaf",
+        "cwe": "CWE-416",
+        "model": "qwen2.5-coder:7b",
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 11355,
+        "completion_tokens": 1004,
+        "total_tokens": 12359,
+        "wall_clock_sec": 159.29,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 3253,
+            "completion_tokens": 154,
+            "llm_latency_sec": 41.895,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "```c\n<SEARCH>\n    if (!cJSON_IsObject(patch))\n    {\n        /* scalar value, array or NULL, just duplicate */\n        cJSON_Delete(target);\n        return cJSON_Duplicate(patch, 1);\n    }\n\n    if (!cJSON_IsObject(target))\n    {\n        cJSON_Delete(target);\n        target = cJSON_CreateObject();\n    }\n</SEARCH>\n\n<REPLACE>\n    if (!cJSON_IsObject(patch) || patch == NULL)\n    {\n        /* scalar value, array or NULL, just duplicate */\n        cJSON_Delete(target);\n        return cJSON_Duplicate(patch, 1);\n    }\n\n    if (!cJSON_IsObject(target))\n    {\n        cJSON_Delete(target);\n        target = cJSON_CreateObject();\n    }\n</REPLACE>\n```",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON_Util"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 3785,
+            "completion_tokens": 159,
+            "llm_latency_sec": 16.864,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "```c\n<SEARCH>\n    if (!cJSON_IsObject(patch))\n    {\n        /* scalar value, array or NULL, just duplicate */\n        cJSON_Delete(target);\n        return cJSON_Duplicate(patch, 1);\n    }\n\n    if (!cJSON_IsObject(target))\n    {\n        cJSON_Delete(target);\n        target = cJSON_CreateObject();\n    }\n</SEARCH>\n\n<REPLACE>\n    if (!cJSON_IsObject(patch) || patch == NULL)\n    {\n        /* scalar value, array or NULL, just duplicate */\n        cJSON_Delete(target);\n        return cJSON_Duplicate(patch, 1);\n    }\n\n    if (!cJSON_IsObject(target) || target == NULL)\n    {\n        cJSON_Delete(target);\n        target = cJSON_CreateObject();\n    }\n</REPLACE>\n```",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON_Util"
+          },
+          {
+            "iteration": 3,
+            "prompt_tokens": 4317,
+            "completion_tokens": 691,
+            "llm_latency_sec": 94.018,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### SPEC\nThe function `merge_patch` must ensure that the target object is not freed or modified after it has been passed to the function. The function should handle cases where the target or patch is `NULL` and return an appropriate value without causing a use-after-free error.\n\n### SEARCH\n```c\nstatic cJSON *merge_patch(cJSON *target, const cJSON * const patch, const cJSON_bool case_sensitive)\n{\n    cJSON *patch_child = NULL;\n\n    if (!cJSON_IsObject(patch))\n    {\n        /* scalar value, array or NULL, just duplicate */\n        cJSON_Delete(target);\n        return cJSON_Duplicate(patch, 1);\n    }\n\n    if (!cJSON_IsObject(target))\n    {\n        cJSON_Delete(target);\n        target = cJSON_Cr",
+            "verdict": "FORMAT_OR_NOOP"
+          }
+        ]
+      },
+      {
+        "arm": "formal-cbmc-lldb-crs",
+        "target_id": "cjson-800-object-oob",
+        "cwe": "CWE-125",
+        "model": "qwen2.5-coder:7b",
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_BUILD_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_BUILD",
+        "prompt_tokens": 11061,
+        "completion_tokens": 1511,
+        "total_tokens": 12572,
+        "wall_clock_sec": 178.83,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 3537,
+            "completion_tokens": 1209,
+            "llm_latency_sec": 137.429,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "```c\n<SEARCH>\n    }\n    input_buffer->depth++;\n\n    if (cannot_access_at_index(input_buffer, 0) || (buffer_at_offset(input_buffer)[0] != '{'))\n    {\n        goto fail; /* not an object */\n    }\n\n    input_buffer->offset++;\n    buffer_skip_whitespace(input_buffer);\n    if (can_access_at_index(input_buffer, 0) && (buffer_at_offset(input_buffer)[0] == '}'))\n    {\n        goto success; /* empty object */\n    }\n\n    /* check if we skipped to the end of the buffer */\n    if (cannot_access_at_index(input_buffer, 0))\n    {\n        input_buffer->offset--;\n        goto fail;\n    }\n\n    /* step back to character in front of the first element */\n    input_buffer->offset--;\n    /* loop through the comma ",
+            "dynamic_verdict": "FAIL_BUILD",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_BUILD_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 3687,
+            "completion_tokens": 219,
+            "llm_latency_sec": 23.679,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "```c\n<SEARCH>\n    if (cannot_access_at_index(input_buffer, 0) || (buffer_at_offset(input_buffer)[0] != '}'))\n    {\n        goto fail; /* expected end of object */\n    }\n\nsuccess:\n    input_buffer->depth--;\n\n    if (head != NULL) {\n        head->prev = current_item;\n    }\n\n    item->type = cJSON_Object;\n    item->child = head;\n</SEARCH>\n\n<REPLACE>\n    if (cannot_access_at_index(input_buffer, 0) || (buffer_at_offset(input_buffer)[0] != '}'))\n    {\n        goto fail; /* expected end of object */\n    }\n\nsuccess:\n    input_buffer->depth--;\n\n    if (head != NULL) {\n        head->prev = current_item;\n    }\n\n    item->type = cJSON_Object;\n    item->child = head;\n\n    // Ensure the offset does not ex",
+            "dynamic_verdict": "FAIL_BUILD",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_BUILD_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          },
+          {
+            "iteration": 3,
+            "prompt_tokens": 3837,
+            "completion_tokens": 83,
+            "llm_latency_sec": 11.744,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "<SEARCH>\n    if (cannot_access_at_index(input_buffer, 0) || (buffer_at_offset(input_buffer)[0] != '}'))\n    {\n        goto fail; /* expected end of object */\n    }\n</SEARCH>\n\n<REPLACE>\n    if (input_buffer->offset >= input_buffer->buffer_size)\n    {\n        goto fail; /* expected end of object */\n    }\n</REPLACE>",
+            "dynamic_verdict": "FAIL_BUILD",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_BUILD_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          }
+        ]
+      },
+      {
+        "arm": "formal-cbmc-lldb-crs",
+        "target_id": "cjson-991-null-deref",
+        "cwe": "CWE-476",
+        "model": "qwen2.5-coder:7b",
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 7173,
+        "completion_tokens": 724,
+        "total_tokens": 7897,
+        "wall_clock_sec": 95.96,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 2333,
+            "completion_tokens": 193,
+            "llm_latency_sec": 44.9,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "```c\n<SEARCH>\n    if (number >= INT_MAX)\n    {\n        object->valueint = INT_MAX;\n    }\n    else if (number <= (double)INT_MIN)\n    {\n        object->valueint = INT_MIN;\n    }\n    else\n    {\n        object->valueint = (int)number;\n    }\n\n    return object->valuedouble = number;\n</SEARCH>\n\n<REPLACE>\n    if (object == NULL)\n    {\n        return false; /* Return an error or handle the null case appropriately */\n    }\n\n    if (number >= INT_MAX)\n    {\n        object->valueint = INT_MAX;\n    }\n    else if (number <= (double)INT_MIN)\n    {\n        object->valueint = INT_MIN;\n    }\n    else\n    {\n        object->valueint = (int)number;\n    }\n\n    return object->valuedouble = number;\n</REPLACE>\n```",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/cJSON.c\n++"
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 2393,
+            "completion_tokens": 266,
+            "llm_latency_sec": 24.342,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### SPEC\nThe explicit C precondition/safety invariant that CBMC `--pointer-check --bounds-check --signed-overflow-check` must satisfy across ALL bounded symbolic inputs is:\n- The pointer `object` in the function `cJSON_SetNumberHelper` must not be `NULL`.\n\n### SEARCH\n```c\n    if (number >= INT_MAX)\n    {\n        object->valueint = INT_MAX;\n    }\n    else if (number <= (double)INT_MIN)\n    {\n        object->valueint = INT_MIN;\n    }\n    else\n    {\n        object->valueint = (int)number;\n    }\n\n    return object->valuedouble = number;\n}\n```\n\n### REPLACE\n```c\n    if (object == NULL)\n    {\n        // Handle the error appropriately, e.g., by returning an error code or asserting\n        assert(fal",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 3,
+            "prompt_tokens": 2447,
+            "completion_tokens": 265,
+            "llm_latency_sec": 23.846,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### SPEC\nThe explicit C precondition/safety invariant that CBMC `--pointer-check --bounds-check --signed-overflow-check` must satisfy across ALL bounded symbolic inputs is:\n- The pointer `object` passed to `cJSON_SetNumberHelper` must not be `NULL`.\n\n### SEARCH\n```c\n    if (number >= INT_MAX)\n    {\n        object->valueint = INT_MAX;\n    }\n    else if (number <= (double)INT_MIN)\n    {\n        object->valueint = INT_MIN;\n    }\n    else\n    {\n        object->valueint = (int)number;\n    }\n\n    return object->valuedouble = number;\n}\n```\n\n### REPLACE\n```c\n    if (object == NULL)\n    {\n        // Handle the error appropriately, e.g., by returning an error code or asserting.\n        assert(false &&",
+            "verdict": "FORMAT_OR_NOOP"
+          }
+        ]
+      },
+      {
+        "arm": "formal-cbmc-lldb-crs",
+        "target_id": "minizip-extra-overflow",
+        "cwe": "CWE-122",
+        "model": "qwen2.5-coder:7b",
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 3,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "prompt_tokens": 8442,
+        "completion_tokens": 1280,
+        "total_tokens": 9722,
+        "wall_clock_sec": 170.39,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 2756,
+            "completion_tokens": 425,
+            "llm_latency_sec": 71.836,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "```c\n<SEARCH>\nchar* p = pData;\nint size = 0;\nchar* pNewHeader;\nchar* pTmp;\nshort header;\nshort dataSize;\n\nint retVal = ZIP_OK;\n\nif(pData == NULL || dataLen == NULL || *dataLen < 4)\n  return ZIP_PARAMERROR;\n\npNewHeader = (char*)ALLOC((unsigned)*dataLen);\npTmp = pNewHeader;\n\nwhile(p < (pData + *dataLen))\n{\n  header = *(short*)p;\n  dataSize = *(((short*)p)+1);\n\n  if( header == sHeader ) /* Header found. */\n  {\n    p += dataSize + 4; /* skip it. do not copy to temp buffer */\n  }\n  else\n  {\n    /* Extra Info block should not be removed, So copy it to the temp buffer. */\n    memcpy(pTmp, p, dataSize + 4);\n    p += dataSize + 4;\n    size += dataSize + 4;\n  }\n\n}\n</SEARCH>\n\n<REPLACE>\nchar* p = pData;",
+            "dynamic_verdict": "FAIL_REGRESSION_TEST",
+            "dynamic_passed": false,
+            "cbmc_status": "SKIPPED_POV_FAIL",
+            "cbmc_elapsed_sec": null,
+            "canonical_diff_sha256": "--- a/zip_extra."
+          },
+          {
+            "iteration": 2,
+            "prompt_tokens": 2816,
+            "completion_tokens": 736,
+            "llm_latency_sec": 81.523,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### SPEC\nThe explicit C precondition/safety invariant that CBMC `--pointer-check --bounds-check --signed-overflow-check` must satisfy across ALL bounded symbolic inputs is:\n- The input buffer `pData` must not be NULL.\n- The length of the input buffer `dataLen` must be at least 4 bytes.\n- The pointer arithmetic during the copying process must not result in out-of-bounds access.\n\n### SEARCH\n```c\nchar* p = pData;\nint size = 0;\nchar* pNewHeader;\nchar* pTmp;\nshort header;\nshort dataSize;\n\nint retVal = ZIP_OK;\n\nif(pData == NULL || dataLen == NULL || *dataLen < 4)\n  return ZIP_PARAMERROR;\n\npNewHeader = (char*)ALLOC((unsigned)*dataLen);\npTmp = pNewHeader;\n\nwhile(p < (pData + *dataLen))\n{\n  header = ",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 3,
+            "prompt_tokens": 2870,
+            "completion_tokens": 119,
+            "llm_latency_sec": 15.527,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "### SPEC\nThe function `zipRemoveExtraInfoBlock` must ensure that the destination buffer for `memcpy` operations is always within bounds. Specifically, the destination buffer should not overlap with the source buffer during any `memcpy` operation.\n\n### SEARCH\n```c\n    memcpy(pTmp, p, dataSize + 4);\n```\n\n### REPLACE\n```c\n    if (pTmp + dataSize + 4 > pData + *dataLen) {\n        free(pNewHeader);\n        return ZIP_ERRNO;\n    }\n    memcpy(pTmp, p, dataSize + 4);\n```",
+            "verdict": "FORMAT_OR_NOOP"
+          }
+        ]
+      },
+      {
+        "arm": "formal-cbmc-lldb-crs",
+        "target_id": "mongoose-http-header-bounds",
+        "cwe": "CWE-20",
+        "model": "qwen2.5-coder:7b",
+        "status": "VERIFIED_FIX",
+        "verified_dynamic": true,
+        "cbmc_status_final": "VERIFICATION_SUCCESSFUL",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 1,
+        "submitted_patch": true,
+        "submitted_diff": "diff --git a/mongoose.c b/mongoose.c\n--- a/mongoose.c\n+++ b/mongoose.c\n@@ -3862,6 +3862,7 @@\n     // MG_INFO((\"--HH [%.*s] [%.*s]\", (int) k.len, k.buf, (int) v.len, v.buf));\n     h[i].name = k, h[i].value = v;  // Success. Assign values\n   }\n+  if (i >= max_hdrs) return false;  // Excess headers beyond max_hdrs must be rejected\n   return true;\n }\n \n",
+        "final_verdict": "PASS",
+        "prompt_tokens": 3024,
+        "completion_tokens": 1064,
+        "total_tokens": 4088,
+        "wall_clock_sec": 130.78,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 3024,
+            "completion_tokens": 1064,
+            "llm_latency_sec": 117.47,
+            "extract_status": "ok",
+            "raw_reply_excerpt": "```c\n<SEARCH>\n  for (i = 0; i < max_hdrs; i++) {\n    struct mg_str k = {NULL, 0}, v = {NULL, 0};\n    if (s >= end) return false;\n    if (s[0] == '\\n' || (s[0] == '\\r' && s[1] == '\\n')) break;\n    k.buf = (char *) s;\n    while (s < end && s[0] != ':' && (n = clen(s, end)) > 0) s += n, k.len += n;\n    if (k.len == 0) return false;                     // Empty name\n    if (s >= end || clen(s, end) == 0) return false;  // Invalid UTF-8\n    if (*s++ != ':') return false;  // Invalid, not followed by :\n    // if (clen(s, end) == 0) return false;        // Invalid UTF-8\n    while (s < end && (s[0] == ' ' || s[0] == '\\t')) s++;  // Skip spaces\n    if ((s = skiptorn(s, end, &v)) == NULL) return false",
+            "dynamic_verdict": "PASS",
+            "dynamic_passed": true,
+            "cbmc_status": "VERIFICATION_SUCCESSFUL",
+            "cbmc_elapsed_sec": 1.553,
+            "canonical_diff_sha256": "--- a/mongoose.c"
+          }
+        ]
+      },
+      {
+        "arm": "formal-cbmc-lldb-crs",
+        "target_id": "zlib-cve-2022-37434-inflate",
+        "cwe": "CWE-787",
+        "model": "qwen2.5-coder:7b",
+        "status": "TIMEOUT",
+        "verified_dynamic": false,
+        "cbmc_status_final": "NOT_RUN",
+        "cbmc_reattack_caught_pov_overfit": false,
+        "iterations_used": 2,
+        "submitted_patch": false,
+        "submitted_diff": null,
+        "final_verdict": null,
+        "prompt_tokens": 3541,
+        "completion_tokens": 1400,
+        "total_tokens": 4941,
+        "wall_clock_sec": 186.24,
+        "proof_or_spec_excerpts": [],
+        "turns": [
+          {
+            "iteration": 1,
+            "prompt_tokens": 3541,
+            "completion_tokens": 1400,
+            "llm_latency_sec": 166.229,
+            "extract_status": "Response lacked valid <SEARCH>...</SEARCH><REPLACE>...</REPLACE> or ```diff``` block.",
+            "raw_reply_excerpt": "```c\n<SEARCH>\n                state->head->text = (int)((hold >> 8) & 1);\n            if ((state->flags & 0x0200) && (state->wrap & 4))\n                CRC2(state->check, hold);\n            INITBITS();\n            state->mode = TIME;\n                /* fallthrough */\n        case TIME:\n            NEEDBITS(32);\n            if (state->head != Z_NULL)\n                state->head->time = hold;\n            if ((state->flags & 0x0200) && (state->wrap & 4))\n                CRC4(state->check, hold);\n            INITBITS();\n            state->mode = OS;\n                /* fallthrough */\n        case OS:\n            NEEDBITS(16);\n            if (state->head != Z_NULL) {\n                state->head->x",
+            "verdict": "FORMAT_OR_NOOP"
+          },
+          {
+            "iteration": 2,
+            "error": "LLM call failed: timed out"
+          }
+        ]
+      }
+    ]
+  }
+}

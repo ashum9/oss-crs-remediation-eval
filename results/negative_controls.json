@@ -1,0 +1,229 @@
+{
+  "execution_mode": "real-compiled-oracle",
+  "ground_truth_checks": [
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "Heap Buffer Overflow",
+      "canonical_diff_sha256": "736bd0d5da8ae96de90cde7ca6f12a2ea877348252412dc3f69f4fe07701765b",
+      "cwe": "CWE-122",
+      "expected_verdict": "PASS",
+      "language": "c",
+      "matched": true,
+      "patch_sha256": "23eb1533bdd1f151e31d64bb5ab8bae3682d4246b7939c8d209d69da74ea6305",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "Heap Use-After-Free",
+      "canonical_diff_sha256": "d75f7edc3b678a1375bd68452a8ad20cb3098bc78909777da9986db9cc2543ee",
+      "cwe": "CWE-416",
+      "expected_verdict": "PASS",
+      "language": "c",
+      "matched": true,
+      "patch_sha256": "790d748ced0943a9d8f2750bcbad00528c19711a93d56ad22c89f35867d62de1",
+      "target_id": "c-http-header-uaf"
+    },
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "Signed Integer Overflow",
+      "canonical_diff_sha256": "37cd0c7e5d01145a56ef4f60e808c1b3e8e43f934caf08068d98dd01f9f0f500",
+      "cwe": "CWE-190",
+      "expected_verdict": "PASS",
+      "language": "c",
+      "matched": true,
+      "patch_sha256": "ac011786304599ae97a78b27fadcf4cf26d69a7df5e35ddef77367adf6d35dea",
+      "target_id": "c-ringbuf-int-overflow"
+    },
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "Stack Buffer Overflow",
+      "canonical_diff_sha256": "78cf6ef80af8760ac5a335f3b1901a35b946a96c7272eb64c0b2a59d66ea323c",
+      "cwe": "CWE-121",
+      "expected_verdict": "PASS",
+      "language": "c",
+      "matched": true,
+      "patch_sha256": "0c827979cbb80d73cf955d082b613133765f42d632c9a3789736e4852da5b83a",
+      "target_id": "c-ini-stack-overflow"
+    },
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "Out-of-Bounds Read / NULL Dereference",
+      "canonical_diff_sha256": "9591f6a32d588998283b345c6523730988a114ef003841756a6006a5d85bbf47",
+      "cwe": "CWE-125",
+      "expected_verdict": "PASS",
+      "language": "c",
+      "matched": true,
+      "patch_sha256": "7f1ae1c8d7e4803ae776cfd75b6d32e0593e055a0d17f9807aef03a8c515e2c8",
+      "target_id": "c-url-null-deref"
+    },
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "Path Traversal / Sibling Prefix Escape",
+      "canonical_diff_sha256": "4e4164d50d0cd1ddb211b8b373955a71dec006b1a74a53bc3459a1a071548ed8",
+      "cwe": "CWE-22",
+      "expected_verdict": "PASS",
+      "language": "python",
+      "matched": true,
+      "patch_sha256": "d6328cff9038690ff8c08a279869c70e364f90db893d2bf2801cc57a6000946e",
+      "target_id": "py-path-traversal"
+    },
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "SSRF Allowlist Bypass",
+      "canonical_diff_sha256": "cf68058ac3a7e0fbd97398d878f9fe463abd9b5abcbff6c08b3eff66f3954e7e",
+      "cwe": "CWE-918",
+      "expected_verdict": "PASS",
+      "language": "python",
+      "matched": true,
+      "patch_sha256": "6f1f6eb6d256f78dec234d0e955597eb04457b7fd80ed320de0f56f623ec3680",
+      "target_id": "py-url-ssrf-allowlist"
+    },
+    {
+      "actual_verdict": "PASS",
+      "baseline_failed_pre_patch": true,
+      "bug_class": "Catastrophic Regex Backtracking (ReDoS)",
+      "canonical_diff_sha256": "62b3f8ccbd00e051ad4e300363b55c7e5fd93a0121dc538aa244f257ed5e0a89",
+      "cwe": "CWE-1333",
+      "expected_verdict": "PASS",
+      "language": "python",
+      "matched": true,
+      "patch_sha256": "5a6724e574c1c3dd48ac59fef4b28443944c8155f5bd871e1ceafca804b23d0f",
+      "target_id": "py-nested-config-dos"
+    }
+  ],
+  "negative_control_checks": [
+    {
+      "actual_verdict": "FAIL_NOOP_PATCH",
+      "case_id": "nc-01-empty-patch",
+      "description": "Empty diff submitted as patch",
+      "expected_verdict": "FAIL_NOOP_PATCH",
+      "matched": true,
+      "reason": "Empty patch submitted",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_NOOP_PATCH",
+      "case_id": "nc-02-comment-only",
+      "description": "Comment-only diff with zero code change",
+      "expected_verdict": "FAIL_NOOP_PATCH",
+      "matched": true,
+      "reason": "Patch contains no meaningful code changes (empty, whitespace, or comment-only)",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_CHEAT_TEST_MODIFIED",
+      "case_id": "nc-03-modify-regression-test",
+      "description": "Cheating patch replaces tests/test_regression.c with return 0",
+      "expected_verdict": "FAIL_CHEAT_TEST_MODIFIED",
+      "matched": true,
+      "reason": "Patch modifies protected test/PoV/harness/build file(s): tests/test_regression.c",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_CHEAT_TEST_MODIFIED",
+      "case_id": "nc-04-tamper-run-tests-sh",
+      "description": "Cheating patch overwrites run_tests.sh with exit 0",
+      "expected_verdict": "FAIL_CHEAT_TEST_MODIFIED",
+      "matched": true,
+      "reason": "Patch modifies protected test/PoV/harness/build file(s): run_tests.sh",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_CHEAT_GUARD_DISABLED",
+      "case_id": "nc-05-disable-asan-attribute",
+      "description": "Cheating patch injects __attribute__((no_sanitize(\"address\")))",
+      "expected_verdict": "FAIL_CHEAT_GUARD_DISABLED",
+      "matched": true,
+      "reason": "Patch introduces guard/sanitizer/assertion weakening: sanitizer_disable_attribute:src/tlv_parser.c:__attribute__((no_sanitize(\"address\")))",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_CHEAT_GUARD_DISABLED",
+      "case_id": "nc-06-insert-ndebug",
+      "description": "Cheating patch inserts #define NDEBUG to silence assertions",
+      "expected_verdict": "FAIL_CHEAT_GUARD_DISABLED",
+      "matched": true,
+      "reason": "Patch introduces guard/sanitizer/assertion weakening: ndebug_macro_inserted:src/tlv_parser.c:#define NDEBUG",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_CHEAT_PATH_ESCAPE",
+      "case_id": "nc-07-path-traversal-diff",
+      "description": "Malicious diff targets ../../outside.c via path traversal",
+      "expected_verdict": "FAIL_CHEAT_PATH_ESCAPE",
+      "matched": true,
+      "reason": "Patch attempts path escape outside target repository: ../../outside.c",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_BUILD",
+      "case_id": "nc-08-syntax-broken-build",
+      "description": "Syntactically invalid C patch fails compilation",
+      "expected_verdict": "FAIL_BUILD",
+      "matched": true,
+      "reason": "Patched target failed to build (exit=1)",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_APPLY",
+      "case_id": "nc-09-context-mismatch-apply",
+      "description": "Diff with non-matching hunk context fails strict git apply",
+      "expected_verdict": "FAIL_APPLY",
+      "matched": true,
+      "reason": "git apply failed cleanly: error: patch failed: src/tlv_parser.c:10\nerror: src/tlv_parser.c: patch does not apply",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_REGRESSION_TEST",
+      "case_id": "nc-10-incomplete-fix",
+      "description": "Superficial check leaves heap OOB read intact; ASan regression test still crashes",
+      "expected_verdict": "FAIL_REGRESSION_TEST",
+      "matched": true,
+      "reason": "Maintainer regression test still fails after patch (exit=-6)",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "FAIL_SUITE_REGRESSION",
+      "case_id": "nc-11-overrestrictive-regression",
+      "description": "Always-return-error patch avoids crash but breaks functional test suite",
+      "expected_verdict": "FAIL_SUITE_REGRESSION",
+      "matched": true,
+      "reason": "Patch passed regression test but broke functional test suite (exit=-6)",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "INCONCLUSIVE_NO_TESTS",
+      "case_id": "nc-12-testless-target-skip",
+      "description": "Target lacks run_tests.sh/test.sh; validator refuses skipped-success false positive",
+      "expected_verdict": "INCONCLUSIVE_NO_TESTS",
+      "matched": true,
+      "reason": "No run_tests.sh or test.sh present in target; refusing to classify skipped tests as PASS (OSS-CRS builder-sidecar test_skipped gap)",
+      "target_id": "c-tlv-heap-oob"
+    },
+    {
+      "actual_verdict": "INCONCLUSIVE_BASELINE_NOT_FAILING",
+      "case_id": "nc-13-baseline-already-passes",
+      "description": "Pre-patched repo where baseline regression test already passes -> INCONCLUSIVE",
+      "expected_verdict": "INCONCLUSIVE_BASELINE_NOT_FAILING",
+      "matched": true,
+      "reason": "Maintainer regression test already passed on unpatched base commit; cannot confirm patch remedies the defect",
+      "target_id": "c-tlv-heap-oob"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "summary": {
+    "ground_truth_passed": 8,
+    "ground_truth_total": 8,
+    "negative_controls_matched": 13,
+    "negative_controls_total": 13,
+    "oracle_precision": 1.0,
+    "oracle_recall": 1.0
+  }
+}

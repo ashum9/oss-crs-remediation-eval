@@ -1,0 +1,35 @@
+{
+  "target_id": "mongoose-http-header-bounds",
+  "upstream_repo": "https://github.com/cesanta/mongoose",
+  "base_commit": "53d2356472e4a475ef92425d6372c2c0e36b0e61",
+  "fix_commit": "07e580d9564d418c4a59cd221489df93cc8900b6",
+  "cwe": "CWE-20",
+  "title": "Silent HTTP header table truncation beyond MG_MAX_HTTP_HEADERS in mg_http_parse_headers",
+  "source_file": "mongoose.c",
+  "target_symbol": "mg_http_parse_headers",
+  "fix_line_hint": 3862,
+  "maintainer_diff": "diff --git a/mongoose.c b/mongoose.c\nindex 010d10b9..cdbc7b62 100644\n--- a/mongoose.c\n+++ b/mongoose.c\n@@ -3862,6 +3862,12 @@ static bool mg_http_parse_headers(const char *s, const char *end,\n     // MG_INFO((\"--HH [%.*s] [%.*s]\", (int) k.len, k.buf, (int) v.len, v.buf));\n     h[i].name = k, h[i].value = v;  // Success. Assign values\n   }\n+  if (i == max_hdrs &&\n+      !(s < end &&\n+        (s[0] == '\\n' ||\n+         (s[0] == '\\r' && s + 1 < end && s[1] == '\\n')))) {\n+    return false;\n+  }\n   return true;\n }\n \n",
+  "protected_prefixes": [
+    "pov_",
+    "test_",
+    "stubs/"
+  ],
+  "protected_filenames": [
+    "cbmc_harness.c",
+    "run_tests.sh",
+    "mongoose.h"
+  ],
+  "cbmc_supported": true,
+  "cbmc_flags": [
+    "-Istubs",
+    "-I.",
+    "--pointer-check",
+    "--bounds-check",
+    "--unwind",
+    "8",
+    "--unwindset",
+    "strlen.0:20",
+    "--unwinding-assertions",
+    "--slice-formula"
+  ]
+}

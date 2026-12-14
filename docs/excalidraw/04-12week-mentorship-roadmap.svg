@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 325" width="920" height="325" role="img" aria-label="From Local macOS Prototype to 100+ Target Linux CRSBench Benchmark">
+  <title>From Local macOS Prototype to 100+ Target Linux CRSBench Benchmark</title>
+  <defs>
+    <pattern id="ex-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#d0cdc4" opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="920" height="325" rx="12" fill="#fdfcf8" stroke="#dcd9cf"/>
+  <rect x="10" y="10" width="900" height="305" rx="8" fill="url(#ex-dots)"/>
+  <text x="26" y="31" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" fill="#495057" letter-spacing="0.06em">EXCALIDRAW FLOW 04 · 12-WEEK LFX DELIVERY PLAN (JAN 18 TO APR 9, 2027)</text>
+  <text x="26" y="55" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="20.5" font-weight="700" fill="#1e1e1c">From Local macOS Prototype to 100+ Target Linux CRSBench Benchmark</text>
+  <path d="M 34.0 92.0 L 206.0 92.0 Q 216.0 92.0 216.0 102.0 L 216.0 224.0 Q 216.0 234.0 206.0 234.0 L 34.0 234.0 Q 24.0 234.0 24.0 224.0 L 24.0 102.0 Q 24.0 92.0 34.0 92.0 Z" fill="#f8f9fa" opacity="0.96"/>
+  <path d="M 32.0 108.0 L 40.0 100.0 M 32.0 116.0 L 48.0 100.0" stroke="#495057" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 28.6 92.4 Q 118.9 91.7 210.4 91.9 M 216.6 97.2 Q 215.7 162.2 215.7 228.4 M 210.3 233.9 Q 119.2 234.7 28.3 234.1 M 24.3 229.6 Q 24.8 164.3 24.1 97.2" fill="none" stroke="#495057" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 29.2 92.1 Q 120.8 91.8 210.6 91.7 M 215.9 96.8 Q 216.5 162.3 215.5 229.5 M 210.4 233.3 Q 119.7 233.5 29.0 233.3 M 24.0 228.3 Q 23.5 163.5 23.5 96.6" fill="none" stroke="#495057" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="150.0" y="82.0" width="56.0" height="19" rx="9" fill="#495057"/>
+  <text x="178.0" y="95.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700" fill="#ffffff">$0-$50</text>
+  <text x="120.0" y="116.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#212529">Weeks 1 &amp; 2</text>
+  <text x="120.0" y="134.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#495057">Linux x86_64 Docker bring-up</text>
+  <text x="120.0" y="149.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#495057">Catalog 30+ C/C++ CVEs</text>
+  <text x="120.0" y="165.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#495057">Align #648 &amp; #310 with SIG</text>
+  <text x="120.0" y="180.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#495057">Real LiteLLM spend logs</text>
+  <path d="M 258.0 92.0 L 438.0 92.0 Q 448.0 92.0 448.0 102.0 L 448.0 224.0 Q 448.0 234.0 438.0 234.0 L 258.0 234.0 Q 248.0 234.0 248.0 224.0 L 248.0 102.0 Q 248.0 92.0 258.0 92.0 Z" fill="#e7f5ff" opacity="0.96"/>
+  <path d="M 256.0 108.0 L 264.0 100.0 M 256.0 116.0 L 272.0 100.0" stroke="#1971c2" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 252.8 91.9 Q 349.0 92.8 443.1 91.8 M 448.5 96.8 Q 449.0 164.2 447.4 229.1 M 442.4 234.1 Q 349.1 234.3 253.4 234.4 M 248.4 229.2 Q 247.1 162.6 248.3 97.5" fill="none" stroke="#1971c2" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 252.6 91.4 Q 348.2 91.5 443.0 92.1 M 447.9 96.9 Q 448.6 163.9 448.2 228.9 M 442.6 233.6 Q 347.5 233.1 253.0 233.5 M 248.2 229.6 Q 247.1 164.0 247.6 97.6" fill="none" stroke="#1971c2" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="366.4" y="82.0" width="71.6" height="19" rx="9" fill="#1971c2"/>
+  <text x="402.2" y="95.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700" fill="#ffffff">nc-01..18</text>
+  <text x="348.0" y="116.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#1864ab">Weeks 3 &amp; 4</text>
+  <text x="348.0" y="134.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Standalone #648 validator</text>
+  <text x="348.0" y="149.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">libCRS test identity (#675)</text>
+  <text x="348.0" y="165.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">trace-pc-guard re-attack (#677)</text>
+  <text x="348.0" y="180.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">0% false rejects across 15+ CVEs</text>
+  <path d="M 490.0 92.0 L 670.0 92.0 Q 680.0 92.0 680.0 102.0 L 680.0 224.0 Q 680.0 234.0 670.0 234.0 L 490.0 234.0 Q 480.0 234.0 480.0 224.0 L 480.0 102.0 Q 480.0 92.0 490.0 92.0 Z" fill="#f3f0ff" opacity="0.96"/>
+  <path d="M 488.0 108.0 L 496.0 100.0 M 488.0 116.0 L 504.0 100.0" stroke="#6741d9" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 485.5 92.6 Q 580.2 92.6 674.9 92.4 M 680.3 96.8 Q 680.9 163.4 679.3 229.3 M 675.1 234.6 Q 578.9 233.6 484.8 234.5 M 479.4 229.1 Q 479.7 161.8 479.4 96.8" fill="none" stroke="#6741d9" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 484.6 91.7 Q 580.3 93.1 674.4 91.8 M 680.6 96.4 Q 680.3 163.3 679.5 228.5 M 674.8 234.1 Q 579.4 234.1 484.8 233.8 M 480.6 229.6 Q 478.8 163.7 480.7 97.4" fill="none" stroke="#6741d9" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="592.0" y="82.0" width="78.0" height="19" rx="9" fill="#6741d9"/>
+  <text x="631.0" y="95.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700" fill="#ffffff">Auto-Slice</text>
+  <text x="580.0" y="116.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#5f3dc4">Weeks 5 &amp; 6 (Midterm)</text>
+  <text x="580.0" y="134.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Auto AST + LLDB/GDB slicing</text>
+  <text x="580.0" y="149.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Gen safety+completeness CBMC</text>
+  <text x="580.0" y="165.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Wire loops.patch_retry loop</text>
+  <text x="580.0" y="180.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Cut 12s timeouts by &gt;= 60%</text>
+  <path d="M 722.0 92.0 L 886.0 92.0 Q 896.0 92.0 896.0 102.0 L 896.0 224.0 Q 896.0 234.0 886.0 234.0 L 722.0 234.0 Q 712.0 234.0 712.0 224.0 L 712.0 102.0 Q 712.0 92.0 722.0 92.0 Z" fill="#ebfbee" opacity="0.96"/>
+  <path d="M 720.0 108.0 L 728.0 100.0 M 720.0 116.0 L 736.0 100.0" stroke="#2f9e44" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 717.3 92.4 Q 803.3 93.1 890.8 91.4 M 895.5 97.3 Q 897.2 164.1 896.2 228.4 M 890.7 233.4 Q 802.8 233.7 717.4 234.5 M 711.7 228.7 Q 711.2 163.2 712.2 97.1" fill="none" stroke="#2f9e44" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 717.4 91.7 Q 804.9 91.1 890.4 92.5 M 895.7 97.1 Q 896.9 164.1 896.1 228.5 M 890.5 234.4 Q 803.5 232.9 717.1 234.3 M 711.5 229.6 Q 711.1 162.5 711.7 96.7" fill="none" stroke="#2f9e44" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="808.0" y="82.0" width="78.0" height="19" rx="9" fill="#2f9e44"/>
+  <text x="847.0" y="95.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700" fill="#ffffff">~$650-$800</text>
+  <text x="804.0" y="116.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#2b8a3e">Weeks 7 to 12</text>
+  <text x="804.0" y="134.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">100+ CRSBench/ARVO 3-arm</text>
+  <text x="804.0" y="149.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Ollama vs meta/muse-*</text>
+  <text x="804.0" y="165.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">oss-crs-actions SHA-pin CI</text>
+  <text x="804.0" y="180.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">CC BY 4.0 report + SIG talk</text>
+  <path d="M 34.0 252.0 L 886.0 252.0 Q 896.0 252.0 896.0 262.0 L 896.0 292.0 Q 896.0 302.0 886.0 302.0 L 34.0 302.0 Q 24.0 302.0 24.0 292.0 L 24.0 262.0 Q 24.0 252.0 34.0 252.0 Z" fill="#fff9db" opacity="0.96"/>
+  <path d="M 32.0 268.0 L 40.0 260.0 M 32.0 276.0 L 48.0 260.0" stroke="#e67700" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 28.7 252.6 Q 460.5 252.6 890.6 251.7 M 896.1 256.9 Q 896.5 276.1 895.7 297.7 M 890.5 301.6 Q 459.9 301.9 28.7 301.6 M 23.8 297.1 Q 24.7 276.3 23.8 257.2" fill="none" stroke="#e67700" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 28.9 251.6 Q 461.2 252.4 890.7 252.1 M 896.6 257.5 Q 897.0 276.5 895.8 296.4 M 891.6 301.4 Q 460.8 301.4 29.5 301.8 M 24.6 296.7 Q 22.8 277.0 23.4 257.0" fill="none" stroke="#e67700" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="460.0" y="276.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="12.2" font-weight="700" fill="#d9480f">Compute Backing Already Validated: Local Ollama + $1,000 Meta Model API (meta/muse-*)</text>
+  <text x="460.0" y="294.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.2" fill="#26251e">Uses active meta/ prefix (skipping retired meta_llama/ null pricing) so llm_budget stays accurate across 100+ runs</text>
+  <path d="M 218.0 163.0 Q 234.0 163.4 250.0 163.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 218.6 163.4 Q 233.5 164.1 250.0 163.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 240.7 167.8 L 250.0 163.0 L 240.4 158.6" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 448.0 163.0 Q 464.0 163.6 480.0 163.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 448.6 163.4 Q 463.5 164.3 480.0 163.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 470.7 167.9 L 480.0 163.0 L 470.4 158.8" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 680.0 163.0 Q 696.0 162.8 712.0 163.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 680.6 163.4 Q 695.5 163.5 712.0 163.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 702.5 167.4 L 712.0 163.0 L 702.6 158.3" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 580.0 234.0 Q 580.2 243.0 580.0 252.0" fill="none" stroke="#d9480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M 580.6 234.4 Q 579.7 243.7 580.0 252.0" fill="none" stroke="#d9480f" stroke-width="1.15" stroke-linecap="round" opacity="0.6" stroke-dasharray="7 5"/>
+  <path d="M 575.7 242.4 L 580.0 252.0 L 584.8 242.7" fill="none" stroke="#d9480f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

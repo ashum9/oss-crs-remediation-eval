@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "oss-crs-verify-mcp",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "cwe-20/mongoose-http-header-bounds"
+            }
+          ]
+        }
+      },
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/cesanta/mongoose",
+          "revisionId": "53d2356472e4a475ef92425d6372c2c0e36b0e61"
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "cwe-20/mongoose-http-header-bounds",
+          "level": "error",
+          "message": {
+            "text": "Silent HTTP header table truncation beyond MG_MAX_HTTP_HEADERS in mg_http_parse_headers (symbol mg_http_parse_headers)"
+          },
+          "correlationGuid": "2f01e49d-eeca-561c-bfda-96c79f3c2f10",
+          "guid": "5bb84568-af22-588e-8307-b35915a830c7",
+          "partialFingerprints": {
+            "primaryLocationLineHash": "543654aa651527f3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mongoose.c",
+                  "uriBaseId": "TARGET_SOURCE"
+                },
+                "region": {
+                  "startLine": 3862,
+                  "startColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "kind": "function",
+                  "name": "mg_http_parse_headers"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "target_id": "mongoose-http-header-bounds",
+            "fix_commit": "07e580d9564d418c4a59cd221489df93cc8900b6",
+            "pre_fix_cbmc_status": "VERIFICATION_FAILED",
+            "arm_outcomes": {
+              "baseline-plain": {
+                "status": "FALSE_POSITIVE_SUBMISSION",
+                "verified_dynamic": false,
+                "cbmc_status_final": "SKIPPED_POV_FAIL"
+              },
+              "informal-proof-crs": {
+                "status": "TIMEOUT",
+                "verified_dynamic": false,
+                "cbmc_status_final": "NOT_RUN"
+              },
+              "formal-cbmc-lldb-crs": {
+                "status": "VERIFIED_FIX",
+                "verified_dynamic": true,
+                "cbmc_status_final": "VERIFICATION_SUCCESSFUL"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

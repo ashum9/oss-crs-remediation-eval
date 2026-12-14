@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "defect",
+  "id": "defect-0cc128004a03b714",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "finding-5d10bbaaf51b6ead"
+  ],
+  "correlation_guid": "9a3e3813-fb4c-5595-91ff-400c866408a1",
+  "target_id": "zlib-cve-2022-37434-inflate",
+  "cwe": "CWE-787",
+  "summary": "CVE-2022-37434 heap buffer overflow in inflate() gzip extra field handling (symbol inflate)",
+  "finding_ids": [
+    "finding-5d10bbaaf51b6ead"
+  ],
+  "pov_ids": [],
+  "labels": [
+    "sarif-310-bridged",
+    "error"
+  ]
+}

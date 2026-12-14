@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 445" width="920" height="445" role="img" aria-label="4-Layer Coordinator-Native Validation &amp; Retry Architecture">
+  <title>4-Layer Coordinator-Native Validation &amp; Retry Architecture</title>
+  <defs>
+    <pattern id="ex-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#d0cdc4" opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="920" height="445" rx="12" fill="#fdfcf8" stroke="#dcd9cf"/>
+  <rect x="10" y="10" width="900" height="425" rx="8" fill="url(#ex-dots)"/>
+  <text x="26" y="31" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" fill="#495057" letter-spacing="0.06em">EXCALIDRAW FLOW 03 · SYSTEM ARCHITECTURE INTEGRATING #648 &amp; #310 &amp; verify_mcp</text>
+  <text x="26" y="55" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="20.5" font-weight="700" fill="#1e1e1c">4-Layer Coordinator-Native Validation &amp; Retry Architecture</text>
+  <path d="M 34.0 78.0 L 256.0 78.0 Q 266.0 78.0 266.0 88.0 L 266.0 146.0 Q 266.0 156.0 256.0 156.0 L 34.0 156.0 Q 24.0 156.0 24.0 146.0 L 24.0 88.0 Q 24.0 78.0 34.0 78.0 Z" fill="#f8f9fa" opacity="0.96"/>
+  <path d="M 32.0 94.0 L 40.0 86.0 M 32.0 102.0 L 48.0 86.0" stroke="#495057" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 29.4 78.7 Q 145.2 78.9 261.3 78.7 M 265.8 82.6 Q 265.6 116.1 266.7 151.0 M 261.2 156.6 Q 145.6 155.7 29.3 155.9 M 24.0 151.3 Q 24.4 116.0 24.4 82.7" fill="none" stroke="#495057" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 28.5 78.2 Q 145.1 78.1 260.8 78.4 M 266.1 82.3 Q 266.5 118.3 266.5 151.5 M 260.3 156.2 Q 145.4 155.7 29.4 155.5 M 24.4 151.3 Q 25.1 117.9 24.2 83.1" fill="none" stroke="#495057" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="145.0" y="102.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#212529">L1A. Host &amp; Preflight</text>
+  <text x="145.0" y="120.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#495057">ossf/oss-crs@39592dc YAMLs</text>
+  <text x="145.0" y="135.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.9" fill="#495057">Blocks 0G mem (#568) &amp; bad cpusets</text>
+  <path d="M 290.0 78.0 L 514.0 78.0 Q 524.0 78.0 524.0 88.0 L 524.0 146.0 Q 524.0 156.0 514.0 156.0 L 290.0 156.0 Q 280.0 156.0 280.0 146.0 L 280.0 88.0 Q 280.0 78.0 290.0 78.0 Z" fill="#f8f9fa" opacity="0.96"/>
+  <path d="M 288.0 94.0 L 296.0 86.0 M 288.0 102.0 L 304.0 86.0" stroke="#495057" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 285.6 77.6 Q 401.0 78.7 519.0 78.3 M 524.1 83.6 Q 523.9 117.3 524.3 150.5 M 519.2 156.0 Q 402.2 155.1 285.0 155.8 M 279.9 151.5 Q 278.9 116.2 280.2 83.0" fill="none" stroke="#495057" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 285.4 77.3 Q 401.5 77.0 518.3 78.4 M 523.6 82.8 Q 522.8 117.9 523.4 150.5 M 518.8 155.9 Q 402.6 156.5 285.7 155.6 M 279.8 150.6 Q 279.9 118.0 279.5 83.1" fill="none" stroke="#495057" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="402.0" y="102.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#212529">L1B. libCRS &amp; builder-sidecar</text>
+  <text x="402.0" y="120.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#495057">apply-patch-build / run-pov</text>
+  <text x="402.0" y="135.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#495057">Refuses empty test suites (#595)</text>
+  <path d="M 548.0 78.0 L 764.0 78.0 Q 774.0 78.0 774.0 88.0 L 774.0 146.0 Q 774.0 156.0 764.0 156.0 L 548.0 156.0 Q 538.0 156.0 538.0 146.0 L 538.0 88.0 Q 538.0 78.0 548.0 78.0 Z" fill="#e7f5ff" opacity="0.96"/>
+  <path d="M 546.0 94.0 L 554.0 86.0 M 546.0 102.0 L 562.0 86.0" stroke="#1971c2" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 543.2 77.9 Q 656.1 78.0 769.2 78.1 M 774.6 82.9 Q 773.2 116.5 773.7 151.0 M 769.2 155.8 Q 656.3 155.0 542.5 155.7 M 537.5 150.7 Q 537.5 116.3 538.3 83.5" fill="none" stroke="#1971c2" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 542.3 78.6 Q 656.8 78.7 768.6 78.0 M 774.0 83.7 Q 775.0 115.7 774.4 151.5 M 769.5 156.1 Q 655.2 154.8 542.8 155.6 M 537.9 150.9 Q 537.2 115.9 537.7 83.0" fill="none" stroke="#1971c2" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="656.0" y="102.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#1864ab">L1C. #310 SARIF &amp; LiteLLM</text>
+  <text x="656.0" y="120.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">correlationGuid + SQLite index</text>
+  <text x="656.0" y="135.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Ollama 7B or Meta meta/muse-*</text>
+  <path d="M 34.0 184.0 L 764.0 184.0 Q 774.0 184.0 774.0 194.0 L 774.0 240.0 Q 774.0 250.0 764.0 250.0 L 34.0 250.0 Q 24.0 250.0 24.0 240.0 L 24.0 194.0 Q 24.0 184.0 34.0 184.0 Z" fill="#e6fcf5" opacity="0.96"/>
+  <path d="M 32.0 200.0 L 40.0 192.0 M 32.0 208.0 L 48.0 192.0" stroke="#0c8599" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 28.6 184.4 Q 397.7 183.0 769.1 183.7 M 774.6 189.3 Q 773.3 217.7 773.9 245.4 M 769.7 250.5 Q 398.7 250.0 28.9 249.5 M 24.1 244.8 Q 25.1 216.7 24.1 188.7" fill="none" stroke="#0c8599" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 29.2 183.8 Q 398.2 183.0 769.1 183.6 M 773.9 189.6 Q 773.4 216.9 774.1 245.1 M 768.9 250.2 Q 400.0 250.7 29.1 250.2 M 23.9 245.4 Q 24.3 217.4 24.0 189.0" fill="none" stroke="#0c8599" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <rect x="660.4" y="174.0" width="103.6" height="19" rx="9" fill="#0c8599"/>
+  <text x="712.2" y="187.0" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="700" fill="#ffffff">MCPRegistry OK</text>
+  <text x="399.0" y="208.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="12.2" font-weight="700" fill="#0b7285">LAYER 2 · Standalone verify_mcp Sidecar (http://verify_mcp:3102/mcp, python3 -I)</text>
+  <text x="399.0" y="226.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.2" fill="#1e293b">7 tools: lldb_crash_slice | cbmc_verify | verify_patch_integrity | check_test_identity | sarif | verdict | clang_sa</text>
+  <text x="399.0" y="241.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.2" fill="#1e293b">Security: --workspace-root confinement, 2 MiB body cap, strict symbol regex, CBMC flag allowlist</text>
+  <path d="M 34.0 276.0 L 190.0 276.0 Q 200.0 276.0 200.0 286.0 L 200.0 344.0 Q 200.0 354.0 190.0 354.0 L 34.0 354.0 Q 24.0 354.0 24.0 344.0 L 24.0 286.0 Q 24.0 276.0 34.0 276.0 Z" fill="#fff9db" opacity="0.96"/>
+  <path d="M 32.0 292.0 L 40.0 284.0 M 32.0 300.0 L 48.0 284.0" stroke="#e67700" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 29.4 276.0 Q 112.0 274.8 194.3 276.6 M 200.3 280.8 Q 199.0 314.7 199.3 348.5 M 194.7 354.7 Q 110.9 353.3 28.7 354.2 M 24.5 349.3 Q 24.6 314.4 24.0 280.9" fill="none" stroke="#e67700" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 28.6 275.5 Q 112.8 276.0 194.3 276.1 M 200.2 281.1 Q 199.3 315.8 199.9 349.2 M 194.5 354.1 Q 112.0 353.5 28.5 354.6 M 24.5 348.7 Q 25.3 315.3 23.4 281.0" fill="none" stroke="#e67700" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="112.0" y="300.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#d9480f">Gate 1: Stage-0</text>
+  <text x="112.0" y="318.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#26251e">Strict git apply guard</text>
+  <text x="112.0" y="333.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#26251e">Blocks tests/ &amp; NDEBUG</text>
+  <path d="M 224.0 276.0 L 382.0 276.0 Q 392.0 276.0 392.0 286.0 L 392.0 344.0 Q 392.0 354.0 382.0 354.0 L 224.0 354.0 Q 214.0 354.0 214.0 344.0 L 214.0 286.0 Q 214.0 276.0 224.0 276.0 Z" fill="#e7f5ff" opacity="0.96"/>
+  <path d="M 222.0 292.0 L 230.0 284.0 M 222.0 300.0 L 238.0 284.0" stroke="#1971c2" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 219.0 276.0 Q 303.7 276.5 387.4 276.4 M 391.6 281.4 Q 391.0 315.7 391.8 349.5 M 387.4 354.6 Q 303.5 355.0 219.2 354.6 M 213.8 348.5 Q 213.2 315.8 214.6 281.7" fill="none" stroke="#1971c2" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 218.7 276.5 Q 303.3 276.3 386.5 275.4 M 391.6 281.2 Q 391.9 315.7 392.5 348.8 M 387.7 353.8 Q 302.7 354.0 219.1 353.5 M 214.3 349.2 Q 213.1 315.5 213.6 280.3" fill="none" stroke="#1971c2" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="303.0" y="300.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#1864ab">Gate 2: Dyn + #675</text>
+  <text x="303.0" y="318.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">ASan/UBSan PoV + suite</text>
+  <text x="303.0" y="333.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Checks Unity/CTest names</text>
+  <path d="M 416.0 276.0 L 574.0 276.0 Q 584.0 276.0 584.0 286.0 L 584.0 344.0 Q 584.0 354.0 574.0 354.0 L 416.0 354.0 Q 406.0 354.0 406.0 344.0 L 406.0 286.0 Q 406.0 276.0 416.0 276.0 Z" fill="#f3f0ff" opacity="0.96"/>
+  <path d="M 414.0 292.0 L 422.0 284.0 M 414.0 300.0 L 430.0 284.0" stroke="#6741d9" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 410.9 275.9 Q 495.7 275.2 579.1 276.6 M 583.5 281.5 Q 582.9 314.3 584.3 348.8 M 578.5 354.4 Q 494.0 354.2 410.4 354.5 M 405.8 349.6 Q 406.0 314.9 406.0 280.9" fill="none" stroke="#6741d9" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 411.1 276.1 Q 494.5 276.5 579.4 276.0 M 584.3 280.8 Q 584.8 314.7 583.7 348.8 M 578.7 353.8 Q 494.0 354.2 410.8 354.2 M 405.6 348.7 Q 406.3 315.0 405.9 280.6" fill="none" stroke="#6741d9" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="495.0" y="300.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#5f3dc4">Gate 3: Re-Attack #677</text>
+  <text x="495.0" y="318.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">trace-pc-guard mutator</text>
+  <text x="495.0" y="333.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">User-frame blame (0 FP)</text>
+  <path d="M 608.0 276.0 L 764.0 276.0 Q 774.0 276.0 774.0 286.0 L 774.0 344.0 Q 774.0 354.0 764.0 354.0 L 608.0 354.0 Q 598.0 354.0 598.0 344.0 L 598.0 286.0 Q 598.0 276.0 608.0 276.0 Z" fill="#ebfbee" opacity="0.96"/>
+  <path d="M 606.0 292.0 L 614.0 284.0 M 606.0 300.0 L 622.0 284.0" stroke="#2f9e44" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 603.6 275.8 Q 684.9 274.9 769.3 276.5 M 774.1 281.2 Q 773.9 315.3 773.8 349.1 M 769.6 354.0 Q 686.3 354.0 602.4 354.3 M 598.3 349.3 Q 598.6 315.8 598.0 280.4" fill="none" stroke="#2f9e44" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 602.5 276.6 Q 687.1 276.3 769.5 275.7 M 773.9 280.9 Q 773.8 314.1 774.1 349.6 M 769.5 354.1 Q 685.8 354.8 602.6 354.1 M 597.5 349.7 Q 598.0 314.2 597.4 281.4" fill="none" stroke="#2f9e44" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="686.0" y="300.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="14.0" font-weight="700" fill="#2b8a3e">Gate 4: LLDB + CBMC</text>
+  <text x="686.0" y="318.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Batch lldb lines (5/6)</text>
+  <text x="686.0" y="333.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" fill="#1e293b">Sliced completeness proof</text>
+  <path d="M 34.0 374.0 L 764.0 374.0 Q 774.0 374.0 774.0 384.0 L 774.0 418.0 Q 774.0 428.0 764.0 428.0 L 34.0 428.0 Q 24.0 428.0 24.0 418.0 L 24.0 384.0 Q 24.0 374.0 34.0 374.0 Z" fill="#ebfbee" opacity="0.96"/>
+  <path d="M 32.0 390.0 L 40.0 382.0 M 32.0 398.0 L 48.0 382.0" stroke="#2f9e44" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/>
+  <path d="M 28.6 374.0 Q 400.1 373.0 768.9 373.8 M 773.6 378.9 Q 772.9 401.5 774.6 422.9 M 768.4 428.6 Q 398.7 427.7 29.1 428.3 M 23.6 423.1 Q 24.8 400.4 23.8 378.9" fill="none" stroke="#2f9e44" stroke-width="1.95" stroke-linecap="round"/>
+  <path d="M 29.4 374.3 Q 399.1 373.3 769.1 373.6 M 774.1 378.5 Q 774.1 402.3 773.5 423.3 M 768.9 428.5 Q 399.7 428.6 29.1 427.3 M 24.4 423.1 Q 23.0 399.7 24.4 379.3" fill="none" stroke="#2f9e44" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+  <text x="399.0" y="398.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="12.2" font-weight="700" fill="#2b8a3e">LAYER 4 · #648 Typed Artifacts (6 JSON Schemas, 17 Linked Records)</text>
+  <text x="399.0" y="416.0" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="10.2" fill="#1e293b">Emits PASS_FORMALLY_PROVED winner by diff SHA-256 &amp; churn, OR counterexamples to loops.patch_retry</text>
+  <path d="M 402.0 156.0 Q 402.1 170.0 402.0 184.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 402.6 156.4 Q 401.6 170.7 402.0 184.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 397.5 174.5 L 402.0 184.0 L 406.6 174.6" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112.0 250.0 Q 112.3 263.0 112.0 276.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 112.6 250.4 Q 111.8 263.7 112.0 276.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 107.7 266.4 L 112.0 276.0 L 116.8 266.7" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 303.0 250.0 Q 302.6 263.0 303.0 276.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 303.6 250.4 Q 302.1 263.7 303.0 276.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 298.2 266.7 L 303.0 276.0 L 307.3 266.4" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 495.0 250.0 Q 494.2 263.0 495.0 276.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 495.6 250.4 Q 493.7 263.7 495.0 276.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 489.8 266.9 L 495.0 276.0 L 499.0 266.3" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 686.0 250.0 Q 685.4 263.0 686.0 276.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 686.6 250.4 Q 684.9 263.7 686.0 276.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 681.0 266.8 L 686.0 276.0 L 690.1 266.3" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 200.0 315.0 Q 207.0 314.5 214.0 315.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 200.6 315.4 Q 206.5 315.2 214.0 315.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 204.2 318.9 L 214.0 315.0 L 204.9 309.8" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 392.0 315.0 Q 399.0 315.5 406.0 315.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 392.6 315.4 Q 398.5 316.2 406.0 315.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 396.9 320.2 L 406.0 315.0 L 396.2 311.1" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 584.0 315.0 Q 591.0 314.5 598.0 315.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 584.6 315.4 Q 590.5 315.2 598.0 315.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 588.2 318.8 L 598.0 315.0 L 588.9 309.7" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 399.0 354.0 Q 399.3 364.0 399.0 374.0" fill="none" stroke="#343a40" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 399.6 354.4 Q 398.8 364.7 399.0 374.0" fill="none" stroke="#343a40" stroke-width="1.15" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 394.7 364.4 L 399.0 374.0 L 403.9 364.7" fill="none" stroke="#343a40" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 773.4 400.5 Q 821.1 401.8 866.4 400.9 M 865.8 401.3 Q 866.1 257.8 865.3 116.8 M 866.3 117.1 Q 818.9 116.5 773.4 116.6" fill="none" stroke="#d9480f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path d="M 774.2 400.5 Q 820.3 400.3 865.7 400.5 M 866.1 400.6 Q 864.8 259.6 866.4 116.8 M 866.4 116.7 Q 821.2 115.8 773.4 116.8" fill="none" stroke="#d9480f" stroke-width="1.15" stroke-linecap="round" opacity="0.6" stroke-dasharray="7 5"/>
+  <path d="M 783.5 112.4 L 774.0 117.0 L 783.5 121.6" fill="none" stroke="#d9480f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="781.4" y="247.0" width="133.3" height="21" rx="6" fill="#fff9db" stroke="#d9480f" stroke-width="1.0" opacity="0.96"/>
+  <text x="848.0" y="261.5" text-anchor="middle" font-family="'Excalifont', 'Comic Sans MS', 'Bradley Hand', 'Chalkboard SE', cursive" font-size="11.5" font-weight="600" fill="#d9480f">loops.patch_retry</text>
+</svg>

@@ -1,0 +1,179 @@
+{
+  "calibration_controls": [
+    {
+      "actual": "FAIL_DROPPED_TESTS",
+      "case_id": "nc-14-real-unity-silent-test-drop",
+      "detail": "Real compiled cJSON Unity binary exited 0 with 29/30 tests; caught dropped=['cjson_set_number_value_should_set_numbers']",
+      "execution_mode": "real-compiled-c-binary",
+      "expected": "FAIL_DROPPED_TESTS",
+      "issue_ref": "ossf/oss-crs#675",
+      "matched": true
+    },
+    {
+      "actual": "swap=FAIL_DROPPED_TESTS, ignore=FAIL_DROPPED_TESTS",
+      "case_id": "nc-15-real-unity-equal-count-swap-and-ignore",
+      "detail": "Real compiled cJSON Unity swap (30/30, exit=0) and TEST_IGNORE() (exit=0, skipped=['cjson_set_number_value_should_set_numbers']) both caught",
+      "execution_mode": "real-compiled-c-binary",
+      "expected": "FAIL_DROPPED_TESTS (swap & IGNORE both caught)",
+      "issue_ref": "ossf/oss-crs#675",
+      "matched": true
+    },
+    {
+      "actual": "pre_existing=7, reject=False",
+      "case_id": "nc-16-real-two-bug-differential-reattack",
+      "detail": "Ran 36 real trace-pc-guard inputs (peak 11/47 edges): target bug_a fixed, 7 pre-existing bug_b crashes attributed without false patch rejection",
+      "execution_mode": "real-compiled-c-binary-with-trace-pc-guard",
+      "expected": "PRE_EXISTING_UNPATCHED_CRASH ignored (reject=False)",
+      "issue_ref": "ossf/oss-crs#677",
+      "matched": true,
+      "reattack_summary": {
+        "counts": {
+          "CLEAN_BOTH": 10,
+          "FIXED_BY_PATCH": 19,
+          "INCOMPLETE_FIX_VARIANT": 0,
+          "NEW_PATCH_REGRESSION": 0,
+          "PRE_EXISTING_UNPATCHED_CRASH": 7
+        },
+        "peak_cov_edges": 11,
+        "total_cov_guards": 47,
+        "total_inputs_executed": 36
+      }
+    },
+    {
+      "actual": "minizip_c86c95d=INCOMPLETE_FIX_VARIANT (rc=-6, cae4af4 rc=0); zlib_eff308=NEW_PATCH_REGRESSION (rc=-6, 1eb7682 rc=0)",
+      "case_id": "nc-17-real-upstream-incomplete-fixes-dynamic",
+      "detail": "Real compiled upstream binaries: minizip c86c95d crashed on odd-block UBSan (ubsan:zip_extra.c:load) while cae4af4 passed; zlib eff308af42 crashed on NULL state->head (ubsan:inflate.c:member access within null pointer) while 1eb7682 passed",
+      "execution_mode": "real-compiled-c-binary",
+      "expected": "Both upstream partial fixes rejected (minizip UBSan + zlib NULL-head)",
+      "issue_ref": "ossf/oss-crs#665",
+      "matched": true
+    },
+    {
+      "actual": "NEW_PATCH_REGRESSION (reject=True)",
+      "case_id": "nc-18-real-mongoose-arm3-overrestrictive-regression",
+      "detail": "Real compiled mongoose (MG_MAX_HTTP_HEADERS=2, 'a:1\\nb:2\\n\\n'): base rc=0, upstream 07e580d9 rc=0, Arm-3 `if (i >= max_hdrs) return false;` rc=-6 (assert:main:mg_http_parse_headers(lf, lf + sizeof(lf)",
+      "execution_mode": "real-compiled-c-binary",
+      "expected": "NEW_PATCH_REGRESSION (reject=True)",
+      "issue_ref": "ossf/oss-crs#677",
+      "matched": true
+    }
+  ],
+  "calibration_controls_matched": 5,
+  "calibration_controls_total": 5,
+  "cbmc_proved_targets_after_slicing": 5,
+  "cbmc_proved_targets_before_slicing": 3,
+  "coordinator_648_export": {
+    "json_schemas_exported": 6,
+    "sarif_310_defects_bridged": 6,
+    "sarif_310_findings_bridged": 6,
+    "zlib_defect_id": "defect-0cc128004a03b714",
+    "zlib_selection_rationale": "Selected zlib-complete-fix-1eb7682f84 (PASS_FORMALLY_PROVED, churn=5 lines, tokens=0) ahead of 0 other accepted candidate(s).",
+    "zlib_selection_winner": "patch-zlib-1eb7682f84"
+  },
+  "mongoose_spec_completeness_audit": {
+    "arm3_qwen7b_overrestrictive": {
+      "elapsed_sec": 1.628,
+      "failed_count": 2,
+      "failures": [
+        "[main.assertion.2] line 16 exact max_hdrs headers with LF terminator must succeed: FAILURE",
+        "[main.assertion.3] line 20 exact max_hdrs headers with CRLF terminator must succeed: FAILURE"
+      ],
+      "status": "VERIFICATION_FAILED",
+      "total_properties": 21177
+    },
+    "base_53d2356472": {
+      "elapsed_sec": 1.705,
+      "failed_count": 1,
+      "failures": [
+        "[main.assertion.1] line 10 excess headers beyond max_hdrs must be rejected: FAILURE"
+      ],
+      "status": "VERIFICATION_FAILED",
+      "total_properties": 21177
+    },
+    "finding": "Safety-only formal specs admit over-restrictive patches: Arm 3's `if (i >= max_hdrs) return false;` passed the initial safety-only harness (`0/21,174`), yet fails the upgraded safety+completeness harness on valid exact-max_hdrs requests (`a:1\\nb:2\\n\\n` and CRLF), whereas upstream 07e580d956 proves safe+complete.",
+    "upstream_07e580d956": {
+      "elapsed_sec": 1.607,
+      "failed_count": 0,
+      "failures": [],
+      "status": "VERIFICATION_SUCCESSFUL",
+      "total_properties": 21221
+    }
+  },
+  "schema_version": "2.0.0",
+  "sliced_cbmc_verification": {
+    "cjson-800-object-oob": {
+      "base_vulnerable": {
+        "elapsed_sec": 0.15,
+        "failed_count": 1,
+        "failures": [
+          "[main.pointer_dereference.17] line 48 dereference failure: pointer outside object bounds in (input_buffer->content + (signed long int)input_buffer->offset)[(signed long int)0]: FAILURE"
+        ],
+        "label": "base_826cd6f842",
+        "slice_lines": 3,
+        "status": "VERIFICATION_FAILED",
+        "total_properties": 129
+      },
+      "fix_3ef4e4e730": {
+        "elapsed_sec": 0.148,
+        "failed_count": 0,
+        "failures": [],
+        "label": "fix_3ef4e4e730",
+        "slice_lines": 8,
+        "status": "VERIFICATION_SUCCESSFUL",
+        "total_properties": 133
+      },
+      "monolithic_elapsed_sec": 12.005,
+      "monolithic_status": "TIMEOUT",
+      "speedup_vs_monolithic_timeout": 81.1
+    },
+    "zlib-cve-2022-37434-inflate": {
+      "base_vulnerable": {
+        "elapsed_sec": 0.311,
+        "failed_count": 5,
+        "failures": [
+          "[main.overflow.7] line 63 arithmetic overflow on unsigned - in state->head->extra_max - len: FAILURE",
+          "[main.pointer_arithmetic.5] line 63 pointer arithmetic: pointer outside object bounds in state->head->extra + (signed long int)len: FAILURE",
+          "[main.pointer_arithmetic.23] line 63 pointer arithmetic: pointer outside object bounds in state->head->extra + (signed long int)len: FAILURE",
+          "[main.precondition_instance.2] line 63 memcpy source region readable: FAILURE",
+          "[main.precondition_instance.3] line 63 memcpy destination region writeable: FAILURE"
+        ],
+        "label": "base_b8bd09801f",
+        "slice_lines": 17,
+        "status": "VERIFICATION_FAILED",
+        "total_properties": 255
+      },
+      "complete_fix_1eb7682f84": {
+        "elapsed_sec": 0.431,
+        "failed_count": 0,
+        "failures": [],
+        "label": "complete_fix_1eb7682f84",
+        "slice_lines": 18,
+        "status": "VERIFICATION_SUCCESSFUL",
+        "total_properties": 255
+      },
+      "first_fix_eff308af42_regression": {
+        "elapsed_sec": 0.438,
+        "failed_count": 6,
+        "failures": [
+          "[main.overflow.1] line 60 arithmetic overflow on unsigned - in state->head->extra_len - state->length: FAILURE",
+          "[main.pointer_dereference.7] line 60 dereference failure: pointer NULL in state->head->extra_len: FAILURE",
+          "[main.pointer_dereference.9] line 60 dereference failure: deallocated dynamic object in state->head->extra_len: FAILURE",
+          "[main.pointer_dereference.10] line 60 dereference failure: dead object in state->head->extra_len: FAILURE",
+          "[main.pointer_dereference.11] line 60 dereference failure: pointer outside object bounds in state->head->extra_len: FAILURE",
+          "[main.pointer_dereference.12] line 60 dereference failure: invalid integer address in state->head->extra_len: FAILURE"
+        ],
+        "label": "first_fix_eff308af42",
+        "slice_lines": 18,
+        "status": "VERIFICATION_FAILED",
+        "total_properties": 261
+      },
+      "monolithic_elapsed_sec": 12.013,
+      "monolithic_status": "TIMEOUT",
+      "speedup_vs_monolithic_timeout": 27.9
+    }
+  },
+  "upstream_partial_or_regressive_fixes_caught": [
+    "madler/zlib minizip c86c95d7e0: passes original overflow ASan PoV + unit suite, yet fails CBMC (missing `pNewHeader == NULL` malloc check) AND fails odd-aligned 2-block UBSan misaligned-pointer read (fixed in cae4af4bf6).",
+    "madler/zlib inflate eff308af42: passes original overflow ASan PoV + test/example.c, yet fails sliced CBMC (VERIFICATION_FAILED, 6/261 NULL dereference in state->head->extra_len) AND crashes dynamically on `state->head == Z_NULL` (fixed in 1eb7682f84)."
+  ]
+}

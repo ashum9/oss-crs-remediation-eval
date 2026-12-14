@@ -1,0 +1,12 @@
+.venv/
+.work/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.DS_Store
+.vercel/
+docs/.vercel/

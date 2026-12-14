@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "finding",
+  "id": "finding-5d10bbaaf51b6ead",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "sarif:055a870a-4399-5e9a-ae17-b1ad91eaa20c"
+  ],
+  "sarif_correlation_guid": "9a3e3813-fb4c-5595-91ff-400c866408a1",
+  "sarif_rule_id": "cwe-787/zlib-cve-2022-37434-inflate",
+  "severity": "error",
+  "file_uri": "inflate.c",
+  "start_line": 766,
+  "function_name": "inflate",
+  "message": "CVE-2022-37434 heap buffer overflow in inflate() gzip extra field handling (symbol inflate)",
+  "repository_uri": "https://github.com/madler/zlib",
+  "revision_id": "b8bd09801f4a2c224655e14edffc5793943a33d2",
+  "properties": {
+    "target_id": "zlib-cve-2022-37434-inflate",
+    "fix_commit": "eff308af425b67093bab25f80f1ae950166bece1",
+    "pre_fix_cbmc_status": "TIMEOUT",
+    "arm_outcomes": {
+      "baseline-plain": {
+        "status": "EMPTY_RUN",
+        "verified_dynamic": false,
+        "cbmc_status_final": "NOT_RUN"
+      },
+      "informal-proof-crs": {
+        "status": "TIMEOUT",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_SUITE_FAIL"
+      },
+      "formal-cbmc-lldb-crs": {
+        "status": "TIMEOUT",
+        "verified_dynamic": false,
+        "cbmc_status_final": "NOT_RUN"
+      }
+    }
+  }
+}

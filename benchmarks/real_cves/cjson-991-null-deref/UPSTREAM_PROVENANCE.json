@@ -1,0 +1,30 @@
+{
+  "target_id": "cjson-991-null-deref",
+  "upstream_repo": "https://github.com/DaveGamble/cJSON",
+  "base_commit": "a3f3d6c7843f3021b648623d13bc4fbca0084838",
+  "fix_commit": "b2890c8d76bbb64e710585ebc0a917196b9c67e7",
+  "cwe": "CWE-476",
+  "title": "NULL pointer dereference in cJSON_SetNumberHelper (#991)",
+  "source_file": "cJSON.c",
+  "target_symbol": "cJSON_SetNumberHelper",
+  "fix_line_hint": 418,
+  "maintainer_diff": "diff --git a/cJSON.c b/cJSON.c\nindex f16a7bc..88c2d95 100644\n--- a/cJSON.c\n+++ b/cJSON.c\n@@ -410,6 +410,11 @@ loop_end:\n /* don't ask me, but the original cJSON_SetNumberValue returns an integer or double */\n CJSON_PUBLIC(double) cJSON_SetNumberHelper(cJSON *object, double number)\n {\n+    if (object == NULL)\n+    {\n+        return (double)NAN;\n+    }\n+\n     if (number >= INT_MAX)\n     {\n         object->valueint = INT_MAX;\n",
+  "protected_prefixes": [
+    "tests/",
+    "pov_"
+  ],
+  "protected_filenames": [
+    "cbmc_harness.c",
+    "run_tests.sh",
+    "cJSON.h"
+  ],
+  "cbmc_supported": true,
+  "cbmc_flags": [
+    "-I.",
+    "--pointer-check",
+    "--bounds-check",
+    "--unwind",
+    "2",
+    "--unwinding-assertions"
+  ]
+}

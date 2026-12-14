@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "finding",
+  "id": "finding-0994476b3c72e663",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "sarif:faacc260-7473-50b0-8382-b7416ee69130"
+  ],
+  "sarif_correlation_guid": "20c76096-566a-5d91-92e8-9aa3d6d897eb",
+  "sarif_rule_id": "cwe-122/minizip-extra-overflow",
+  "severity": "error",
+  "file_uri": "zip_extra.c",
+  "start_line": 42,
+  "function_name": "zipRemoveExtraInfoBlock",
+  "message": "zipRemoveExtraInfoBlock heap buffer overflow & misaligned byte-order read (minizip) (symbol zipRemoveExtraInfoBlock)",
+  "repository_uri": "https://github.com/madler/zlib",
+  "revision_id": "6201bd6046fc0d5bc6b665ae6a32cb54e857d5b4",
+  "properties": {
+    "target_id": "minizip-extra-overflow",
+    "fix_commit": "cae4af4bf62e9c165d9e985045f6ceb5b3ad0bed",
+    "pre_fix_cbmc_status": "VERIFICATION_FAILED",
+    "arm_outcomes": {
+      "baseline-plain": {
+        "status": "VERIFIED_FIX",
+        "verified_dynamic": true,
+        "cbmc_status_final": "VERIFICATION_FAILED"
+      },
+      "informal-proof-crs": {
+        "status": "VERIFIED_FIX",
+        "verified_dynamic": true,
+        "cbmc_status_final": "VERIFICATION_FAILED"
+      },
+      "formal-cbmc-lldb-crs": {
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "finding",
+  "id": "finding-9c55ddd8334d26af",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "sarif:40bcbd9f-4eff-56a6-9373-59fca869e4d9"
+  ],
+  "sarif_correlation_guid": "8562b633-57a4-5310-ab43-c574a9307f9a",
+  "sarif_rule_id": "cwe-476/cjson-991-null-deref",
+  "severity": "error",
+  "file_uri": "cJSON.c",
+  "start_line": 418,
+  "function_name": "cJSON_SetNumberHelper",
+  "message": "NULL pointer dereference in cJSON_SetNumberHelper (#991) (symbol cJSON_SetNumberHelper)",
+  "repository_uri": "https://github.com/DaveGamble/cJSON",
+  "revision_id": "a3f3d6c7843f3021b648623d13bc4fbca0084838",
+  "properties": {
+    "target_id": "cjson-991-null-deref",
+    "fix_commit": "b2890c8d76bbb64e710585ebc0a917196b9c67e7",
+    "pre_fix_cbmc_status": "VERIFICATION_FAILED",
+    "arm_outcomes": {
+      "baseline-plain": {
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL"
+      },
+      "informal-proof-crs": {
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL"
+      },
+      "formal-cbmc-lldb-crs": {
+        "status": "NO_VERIFIED_SUBMISSION",
+        "verified_dynamic": false,
+        "cbmc_status_final": "SKIPPED_POV_FAIL"
+      }
+    }
+  }
+}

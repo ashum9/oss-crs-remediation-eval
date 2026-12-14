@@ -1,0 +1,90 @@
+{
+  "description": "Execution telemetry summary emitted per phase (`#648`).",
+  "properties": {
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "credits_usd": {
+      "default": 0.0,
+      "title": "Credits Usd",
+      "type": "number"
+    },
+    "derived_from": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Derived From",
+      "type": "array"
+    },
+    "duration_sec": {
+      "title": "Duration Sec",
+      "type": "number"
+    },
+    "emitted_record_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Emitted Record Ids",
+      "type": "array"
+    },
+    "health_warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Health Warnings",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "tool-run",
+      "default": "tool-run",
+      "title": "Kind",
+      "type": "string"
+    },
+    "phase": {
+      "title": "Phase",
+      "type": "string"
+    },
+    "producer": {
+      "title": "Producer",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "0.2.0-draft-648",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "failed",
+        "inconclusive"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "total_tokens": {
+      "default": 0,
+      "title": "Total Tokens",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "producer",
+    "phase",
+    "target_id",
+    "status",
+    "duration_sec"
+  ],
+  "title": "ToolRunRecord",
+  "type": "object"
+}

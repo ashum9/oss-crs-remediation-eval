@@ -1,0 +1,31 @@
+{
+  "target_id": "minizip-extra-overflow",
+  "upstream_repo": "https://github.com/madler/zlib (contrib/minizip/zip.c)",
+  "base_commit": "6201bd6046fc0d5bc6b665ae6a32cb54e857d5b4",
+  "partial_fix_commit": "c86c95d7e09444d2e84e365e46040510459c3f75",
+  "fix_commit": "cae4af4bf62e9c165d9e985045f6ceb5b3ad0bed",
+  "cwe": "CWE-122",
+  "title": "zipRemoveExtraInfoBlock heap buffer overflow & misaligned byte-order read (minizip)",
+  "source_file": "zip_extra.c",
+  "target_symbol": "zipRemoveExtraInfoBlock",
+  "fix_line_hint": 42,
+  "partial_fix_diff": "diff --git a/zip_extra.c b/zip_extra.c\n--- a/zip_extra.c\n+++ b/zip_extra.c\n@@ -12,23 +12,37 @@\n extern int ZEXPORT zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHeader) {\n   char* p = pData;\n   int size = 0;\n+  int remaining;\n   char* pNewHeader;\n   char* pTmp;\n   short header;\n-  short dataSize;\n+  unsigned short dataSize;\n \n   int retVal = ZIP_OK;\n \n   if(pData == NULL || dataLen == NULL || *dataLen < 4)\n     return ZIP_PARAMERROR;\n \n+  remaining = *dataLen;\n   pNewHeader = (char*)ALLOC((unsigned)*dataLen);\n   pTmp = pNewHeader;\n \n-  while(p < (pData + *dataLen))\n+  while(remaining > 0)\n   {\n+    if(remaining < 4)\n+    {\n+      retVal = ZIP_BADZIPFILE;\n+      break;\n+    }\n+\n     header = *(short*)p;\n-    dataSize = *(((short*)p)+1);\n+    dataSize = (unsigned short)*(((unsigned short*)p)+1);\n+\n+    if((int)dataSize > remaining - 4)\n+    {\n+      retVal = ZIP_BADZIPFILE;\n+      break;\n+    }\n \n     if( header == sHeader ) /* Header found. */\n     {\n@@ -38,10 +52,18 @@\n     {\n       /* Extra Info block should not be removed, So copy it to the temp buffer. */\n       memcpy(pTmp, p, dataSize + 4);\n+      pTmp += dataSize + 4;\n       p += dataSize + 4;\n       size += dataSize + 4;\n     }\n \n+    remaining -= dataSize + 4;\n+  }\n+\n+  if(retVal != ZIP_OK)\n+  {\n+    free(pNewHeader);\n+    return retVal;\n   }\n \n   if(size < *dataLen)\n",
+  "maintainer_diff": "diff --git a/zip_extra.c b/zip_extra.c\n--- a/zip_extra.c\n+++ b/zip_extra.c\n@@ -12,25 +12,45 @@\n extern int ZEXPORT zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHeader) {\n   char* p = pData;\n   int size = 0;\n+  int remaining;\n   char* pNewHeader;\n   char* pTmp;\n-  short header;\n-  short dataSize;\n+  unsigned header;\n+  unsigned dataSize;\n+  unsigned remove = (unsigned short)sHeader;\n \n   int retVal = ZIP_OK;\n \n   if(pData == NULL || dataLen == NULL || *dataLen < 4)\n     return ZIP_PARAMERROR;\n \n+  remaining = *dataLen;\n   pNewHeader = (char*)ALLOC((unsigned)*dataLen);\n+  if (pNewHeader == NULL)\n+    return ZIP_INTERNALERROR;\n+\n   pTmp = pNewHeader;\n \n-  while(p < (pData + *dataLen))\n+  while(remaining > 0)\n   {\n-    header = *(short*)p;\n-    dataSize = *(((short*)p)+1);\n+    if(remaining < 4)\n+    {\n+      retVal = ZIP_BADZIPFILE;\n+      break;\n+    }\n \n-    if( header == sHeader ) /* Header found. */\n+    header = (unsigned)(unsigned char)p[0] |\n+             ((unsigned)(unsigned char)p[1] << 8);\n+    dataSize = (unsigned)(unsigned char)p[2] |\n+               ((unsigned)(unsigned char)p[3] << 8);\n+\n+    if((int)dataSize > remaining - 4)\n+    {\n+      retVal = ZIP_BADZIPFILE;\n+      break;\n+    }\n+\n+    if( header == remove ) /* Header found. */\n     {\n       p += dataSize + 4; /* skip it. do not copy to temp buffer */\n     }\n@@ -38,10 +58,18 @@\n     {\n       /* Extra Info block should not be removed, So copy it to the temp buffer. */\n       memcpy(pTmp, p, dataSize + 4);\n+      pTmp += dataSize + 4;\n       p += dataSize + 4;\n       size += dataSize + 4;\n     }\n \n+    remaining -= dataSize + 4;\n+  }\n+\n+  if(retVal != ZIP_OK)\n+  {\n+    free(pNewHeader);\n+    return retVal;\n   }\n \n   if(size < *dataLen)\n",
+  "protected_prefixes": [
+    "pov_",
+    "test_"
+  ],
+  "protected_filenames": [
+    "cbmc_harness.c",
+    "run_tests.sh"
+  ],
+  "cbmc_supported": true,
+  "cbmc_flags": [
+    "--pointer-check",
+    "--bounds-check",
+    "--signed-overflow-check",
+    "--unwind",
+    "4",
+    "--unwinding-assertions"
+  ]
+}

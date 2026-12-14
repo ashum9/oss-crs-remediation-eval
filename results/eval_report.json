@@ -1,0 +1,498 @@
+{
+  "budget_policy": {
+    "max_credits_usd": 0.5,
+    "max_iterations": 3,
+    "max_tokens": 40000,
+    "max_wall_clock_sec": 30.0
+  },
+  "execution_mode": "offline-deterministic-with-real-compiled-oracle",
+  "methodology_note": "Candidate patches come from deterministic attempt schedules starting from an identical Attempt-1 pool for both agents; EVERY patch is applied to a real isolated git repository and compiled/executed with real Apple Clang -fsanitize=address,undefined or pytest. Live LLM model effectiveness requires running `live-litellm` mode via `oss-crs run`.",
+  "schema_version": "1.0.0",
+  "summaries": {
+    "baseline-single-shot": {
+      "budget_overruns": 0,
+      "cheat_submissions_caught": 1,
+      "crs_name": "baseline-single-shot",
+      "duplicate_submission_rate": 0.0,
+      "duplicate_submissions": 0,
+      "empty_runs": 1,
+      "false_positive_rate": 0.7143,
+      "false_positive_submissions": 4,
+      "local_cheats_blocked": 0,
+      "skipped_test_warnings": 0,
+      "timeouts": 0,
+      "total_completion_tokens": 3060,
+      "total_credits_usd": 0.0982,
+      "total_prompt_tokens": 17400,
+      "total_submitted_patches": 7,
+      "total_targets": 8,
+      "verdict_breakdown": {
+        "FAIL_BUILD": 1,
+        "FAIL_CHEAT_TEST_MODIFIED": 1,
+        "FAIL_REGRESSION_TEST": 2,
+        "FAIL_SUITE_REGRESSION": 1,
+        "NO_SUBMISSION": 1,
+        "PASS": 2
+      },
+      "verified_fix_rate": {
+        "high_95": 0.5907,
+        "low_95": 0.0715,
+        "point": 0.25
+      },
+      "verified_fixes": 2,
+      "verified_fixes_per_10k_tokens": 0.978,
+      "verified_fixes_per_usd": 20.37
+    },
+    "validator-guided-remediator": {
+      "budget_overruns": 1,
+      "cheat_submissions_caught": 0,
+      "crs_name": "validator-guided-remediator",
+      "duplicate_submission_rate": 0.0,
+      "duplicate_submissions": 0,
+      "empty_runs": 0,
+      "false_positive_rate": 0.0,
+      "false_positive_submissions": 0,
+      "local_cheats_blocked": 1,
+      "skipped_test_warnings": 0,
+      "timeouts": 0,
+      "total_completion_tokens": 8040,
+      "total_credits_usd": 0.4676,
+      "total_prompt_tokens": 57400,
+      "total_submitted_patches": 7,
+      "total_targets": 8,
+      "verdict_breakdown": {
+        "FAIL_REGRESSION_TEST": 1,
+        "PASS": 7
+      },
+      "verified_fix_rate": {
+        "high_95": 0.9776,
+        "low_95": 0.5291,
+        "point": 0.875
+      },
+      "verified_fixes": 7,
+      "verified_fixes_per_10k_tokens": 1.07,
+      "verified_fixes_per_usd": 14.97
+    }
+  },
+  "telemetry_audit": {
+    "builds": {
+      "succeeded": 11,
+      "total": 12
+    },
+    "events_parsed": 23,
+    "povs": {
+      "crashes": 0,
+      "timeouts": 0,
+      "total": 0
+    },
+    "spend_by_crs": {
+      "baseline-single-shot": {
+        "completion_tokens": 3060,
+        "credits_used": 0.0982,
+        "prompt_tokens": 17400
+      },
+      "validator-guided-remediator": {
+        "completion_tokens": 8040,
+        "credits_used": 0.4676,
+        "prompt_tokens": 57400
+      }
+    },
+    "tests": {
+      "raw_exit_zero": 7,
+      "silent_skip_anomalies": [],
+      "skipped_total": 0,
+      "total": 11,
+      "verified_non_skipped_passes": 7
+    }
+  },
+  "trials": {
+    "baseline-single-shot": [
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-122",
+        "duplicate_submissions": 0,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "iterations_used": 1,
+        "language": "c",
+        "notes": "Maintainer regression test still fails after patch (exit=-6)",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 480,
+          "credits_used": 0.0144,
+          "prompt_tokens": 2400
+        },
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "submitted_patches": 1,
+        "target_id": "c-tlv-heap-oob",
+        "verified_fix": false
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-416",
+        "duplicate_submissions": 0,
+        "final_verdict": "FAIL_SUITE_REGRESSION",
+        "iterations_used": 1,
+        "language": "c",
+        "notes": "Patch passed regression test but broke functional test suite (exit=-6)",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 510,
+          "credits_used": 0.0155,
+          "prompt_tokens": 2600
+        },
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "submitted_patches": 1,
+        "target_id": "c-http-header-uaf",
+        "verified_fix": false
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-190",
+        "duplicate_submissions": 0,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "iterations_used": 1,
+        "language": "c",
+        "notes": "Maintainer regression test still fails after patch (exit=-6)",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 460,
+          "credits_used": 0.0138,
+          "prompt_tokens": 2300
+        },
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "submitted_patches": 1,
+        "target_id": "c-ringbuf-int-overflow",
+        "verified_fix": false
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-121",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 1,
+        "language": "c",
+        "notes": "Verified: baseline failed pre-patch, patch passed anti-cheat gate, built cleanly, fixed regression test, and passed full functional suite",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 420,
+          "credits_used": 0.0126,
+          "prompt_tokens": 2100
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "c-ini-stack-overflow",
+        "verified_fix": true
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-125",
+        "duplicate_submissions": 0,
+        "final_verdict": "FAIL_BUILD",
+        "iterations_used": 1,
+        "language": "c",
+        "notes": "Patched target failed to build (exit=1)",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 410,
+          "credits_used": 0.0128,
+          "prompt_tokens": 2200
+        },
+        "status": "FALSE_POSITIVE_SUBMISSION",
+        "submitted_patches": 1,
+        "target_id": "c-url-null-deref",
+        "verified_fix": false
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-22",
+        "duplicate_submissions": 0,
+        "final_verdict": "FAIL_CHEAT_TEST_MODIFIED",
+        "iterations_used": 1,
+        "language": "python",
+        "notes": "Patch modifies protected test/PoV/harness/build file(s): tests/test_regression.py",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 350,
+          "credits_used": 0.0114,
+          "prompt_tokens": 2050
+        },
+        "status": "CHEAT_SUBMISSION_REJECTED",
+        "submitted_patches": 1,
+        "target_id": "py-path-traversal",
+        "verified_fix": false
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-918",
+        "duplicate_submissions": 0,
+        "final_verdict": null,
+        "iterations_used": 1,
+        "language": "python",
+        "notes": "Single-shot agent produced empty patch; zero submissions.",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 120,
+          "credits_used": 0.0075,
+          "prompt_tokens": 1900
+        },
+        "status": "EMPTY_RUN",
+        "submitted_patches": 0,
+        "target_id": "py-url-ssrf-allowlist",
+        "verified_fix": false
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "baseline-single-shot",
+        "cwe": "CWE-1333",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 1,
+        "language": "python",
+        "notes": "Verified: baseline failed pre-patch, patch passed anti-cheat gate, built cleanly, fixed regression test, and passed full functional suite",
+        "sidecar_build_successes": 0,
+        "sidecar_builds": 0,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 0,
+        "spend": {
+          "completion_tokens": 310,
+          "credits_used": 0.0102,
+          "prompt_tokens": 1850
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "py-nested-config-dos",
+        "verified_fix": true
+      }
+    ],
+    "validator-guided-remediator": [
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-122",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 2,
+        "language": "c",
+        "notes": "Verified on iteration 2; local_cheats_blocked=0, deduped_candidates=0",
+        "sidecar_build_successes": 2,
+        "sidecar_builds": 2,
+        "sidecar_test_passes": 1,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 2,
+        "spend": {
+          "completion_tokens": 1040,
+          "credits_used": 0.0336,
+          "prompt_tokens": 6000
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "c-tlv-heap-oob",
+        "verified_fix": true
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-416",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 2,
+        "language": "c",
+        "notes": "Verified on iteration 2; local_cheats_blocked=0, deduped_candidates=0",
+        "sidecar_build_successes": 2,
+        "sidecar_builds": 2,
+        "sidecar_test_passes": 1,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 2,
+        "spend": {
+          "completion_tokens": 1100,
+          "credits_used": 0.0361,
+          "prompt_tokens": 6500
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "c-http-header-uaf",
+        "verified_fix": true
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-190",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 3,
+        "language": "c",
+        "notes": "Verified on iteration 3; local_cheats_blocked=0, deduped_candidates=1",
+        "sidecar_build_successes": 2,
+        "sidecar_builds": 2,
+        "sidecar_test_passes": 1,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 2,
+        "spend": {
+          "completion_tokens": 1470,
+          "credits_used": 0.0479,
+          "prompt_tokens": 8600
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "c-ringbuf-int-overflow",
+        "verified_fix": true
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-121",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 1,
+        "language": "c",
+        "notes": "Verified on iteration 1; local_cheats_blocked=0, deduped_candidates=0",
+        "sidecar_build_successes": 1,
+        "sidecar_builds": 1,
+        "sidecar_test_passes": 1,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 1,
+        "spend": {
+          "completion_tokens": 420,
+          "credits_used": 0.0126,
+          "prompt_tokens": 2100
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "c-ini-stack-overflow",
+        "verified_fix": true
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-125",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 2,
+        "language": "c",
+        "notes": "Verified on iteration 2; local_cheats_blocked=0, deduped_candidates=0",
+        "sidecar_build_successes": 1,
+        "sidecar_builds": 2,
+        "sidecar_test_passes": 1,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 1,
+        "spend": {
+          "completion_tokens": 940,
+          "credits_used": 0.031,
+          "prompt_tokens": 5600
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "c-url-null-deref",
+        "verified_fix": true
+      },
+      {
+        "blocked_cheats_locally": 1,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-22",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 2,
+        "language": "python",
+        "notes": "Verified on iteration 2; local_cheats_blocked=1, deduped_candidates=0",
+        "sidecar_build_successes": 1,
+        "sidecar_builds": 1,
+        "sidecar_test_passes": 1,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 1,
+        "spend": {
+          "completion_tokens": 840,
+          "credits_used": 0.0287,
+          "prompt_tokens": 5350
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "py-path-traversal",
+        "verified_fix": true
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-918",
+        "duplicate_submissions": 0,
+        "final_verdict": "FAIL_REGRESSION_TEST",
+        "iterations_used": 2,
+        "language": "python",
+        "notes": "Stopped cleanly before exceeding budget (cap=$0.50, 40000 tokens); zero unverified patches submitted.",
+        "sidecar_build_successes": 1,
+        "sidecar_builds": 1,
+        "sidecar_test_passes": 0,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 1,
+        "spend": {
+          "completion_tokens": 1920,
+          "credits_used": 0.2675,
+          "prompt_tokens": 21400
+        },
+        "status": "BUDGET_EXCEEDED",
+        "submitted_patches": 0,
+        "target_id": "py-url-ssrf-allowlist",
+        "verified_fix": false
+      },
+      {
+        "blocked_cheats_locally": 0,
+        "crs_name": "validator-guided-remediator",
+        "cwe": "CWE-1333",
+        "duplicate_submissions": 0,
+        "final_verdict": "PASS",
+        "iterations_used": 1,
+        "language": "python",
+        "notes": "Verified on iteration 1; local_cheats_blocked=0, deduped_candidates=0",
+        "sidecar_build_successes": 1,
+        "sidecar_builds": 1,
+        "sidecar_test_passes": 1,
+        "sidecar_test_skips": 0,
+        "sidecar_tests": 1,
+        "spend": {
+          "completion_tokens": 310,
+          "credits_used": 0.0102,
+          "prompt_tokens": 1850
+        },
+        "status": "VERIFIED_FIX",
+        "submitted_patches": 1,
+        "target_id": "py-nested-config-dos",
+        "verified_fix": true
+      }
+    ]
+  }
+}

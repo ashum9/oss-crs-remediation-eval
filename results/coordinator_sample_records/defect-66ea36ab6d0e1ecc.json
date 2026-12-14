@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "defect",
+  "id": "defect-66ea36ab6d0e1ecc",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "finding-0994476b3c72e663"
+  ],
+  "correlation_guid": "20c76096-566a-5d91-92e8-9aa3d6d897eb",
+  "target_id": "minizip-extra-overflow",
+  "cwe": "CWE-122",
+  "summary": "zipRemoveExtraInfoBlock heap buffer overflow & misaligned byte-order read (minizip) (symbol zipRemoveExtraInfoBlock)",
+  "finding_ids": [
+    "finding-0994476b3c72e663"
+  ],
+  "pov_ids": [],
+  "labels": [
+    "sarif-310-bridged",
+    "error"
+  ]
+}

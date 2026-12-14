@@ -1,0 +1,81 @@
+{
+  "properties": {
+    "correlation_guid": {
+      "title": "Correlation Guid",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "cwe": {
+      "default": "",
+      "title": "Cwe",
+      "type": "string"
+    },
+    "derived_from": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Derived From",
+      "type": "array"
+    },
+    "finding_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Finding Ids",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "defect",
+      "default": "defect",
+      "title": "Kind",
+      "type": "string"
+    },
+    "labels": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Labels",
+      "type": "array"
+    },
+    "pov_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pov Ids",
+      "type": "array"
+    },
+    "producer": {
+      "title": "Producer",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "0.2.0-draft-648",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "producer",
+    "correlation_guid",
+    "target_id",
+    "summary"
+  ],
+  "title": "DefectRecord",
+  "type": "object"
+}

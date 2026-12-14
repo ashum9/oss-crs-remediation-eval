@@ -1,0 +1,54 @@
+# Controlled 3-Arm OSS-CRS Experiment (Air-Gapped Defense Track + verify_mcp):
+#   Arm 1: baseline-single-shot     (no verification feedback, no MCP tools)
+#   Arm 2: informal-proof-crs       (Anthropic-style NL correctness proof + dynamic tests)
+#   Arm 3: formal-cbmc-lldb-crs     (AI reasoning + CBMC 6.11 formal checks + LLDB slice MCP)
+# Validated directly against upstream ossf/oss-crs CRSComposeConfig, LLM.validate_required_llms(),
+# and MCPRegistry.
+
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "4G"
+
+baseline-single-shot:
+  source:
+    local_path: .
+  cpuset: "2-3"
+  memory: "6G"
+  llm_budget: 5
+  additional_env:
+    REMEDIATOR_MODE: "baseline-plain"
+    REMEDIATOR_MODEL: "airgapped-qwen2.5-coder-7b"
+    REMEDIATOR_MAX_ITERATIONS: "1"
+
+informal-proof-crs:
+  source:
+    local_path: .
+  cpuset: "4-5"
+  memory: "6G"
+  llm_budget: 5
+  additional_env:
+    REMEDIATOR_MODE: "informal-proof"
+    REMEDIATOR_MODEL: "airgapped-qwen2.5-coder-7b"
+    REMEDIATOR_MAX_ITERATIONS: "3"
+
+formal-cbmc-lldb-crs:
+  source:
+    local_path: .
+  cpuset: "6-7"
+  memory: "6G"
+  llm_budget: 5
+  mcp_servers:
+    - verify_mcp
+  additional_env:
+    REMEDIATOR_MODE: "formal-cbmc-lldb"
+    REMEDIATOR_MODEL: "airgapped-qwen2.5-coder-7b"
+    REMEDIATOR_MAX_ITERATIONS: "3"
+
+llm_config:
+  litellm:
+    mode: internal
+    internal:
+      config_path: ./crs/compose/airgapped-ollama.litellm.yaml

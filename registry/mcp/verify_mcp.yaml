@@ -1,0 +1,6 @@
+name: verify_mcp
+image: ../../mcp/verify_mcp/Dockerfile
+url: http://verify_mcp:3102/mcp
+transport: http
+requires_source: true
+requires_build_artifacts: true

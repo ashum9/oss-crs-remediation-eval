@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "patch",
+  "id": "patch-zlib-eff308af42",
+  "producer": "upstream/madler-zlib",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "defect-0cc128004a03b714"
+  ],
+  "defect_id": "defect-0cc128004a03b714",
+  "patch_label": "zlib-first-fix-eff308af42",
+  "patch_sha256": "28b186d9a6bc30182bb51f3c50184c783a3bf705576650dd0f24d57aac8479e7",
+  "canonical_diff_sha256": "1753cc9c8a058f2f24640b64c61aadef38ae4a4c0e527e1a05f21297847f2182",
+  "touched_files": [
+    "inflate.c"
+  ],
+  "added_lines": 3,
+  "removed_lines": 2,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "wall_clock_sec": 0.0,
+  "model": "",
+  "arm": ""
+}

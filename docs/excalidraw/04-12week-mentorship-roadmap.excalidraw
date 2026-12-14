@@ -1,0 +1,333 @@
+{
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#fdfcf8"
+  },
+  "elements": [
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-f4-w1",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 408815,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 192,
+      "x": 24,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-f4-w1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 445408,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "Weeks 1 & 2\nLinux x86_64 Docker bring-up\nCatalog 30+ C/C++ CVEs\nAlign #648 & #310 with SIG\nReal LiteLLM spend logs",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 172,
+      "x": 34,
+      "y": 104
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-f4-w2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 229651,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 200,
+      "x": 248,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-f4-w2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 941427,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "Weeks 3 & 4\nStandalone #648 validator\nlibCRS test identity (#675)\ntrace-pc-guard re-attack (#677)\n0% false rejects across 15+ CVEs",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 180,
+      "x": 258,
+      "y": 104
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-f4-w3",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 683110,
+      "strokeColor": "#6741d9",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 200,
+      "x": 480,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-f4-w3",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 886591,
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 1,
+      "text": "Weeks 5 & 6 (Midterm)\nAuto AST + LLDB/GDB slicing\nGen safety+completeness CBMC\nWire loops.patch_retry loop\nCut 12s timeouts by >= 60%",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 180,
+      "x": 490,
+      "y": 104
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 142,
+      "id": "rect-f4-w4",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 348224,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 184,
+      "x": 712,
+      "y": 92
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 122,
+      "id": "txt-f4-w4",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 397023,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "Weeks 7 to 12\n100+ CRSBench/ARVO 3-arm\nOllama vs meta/muse-*\noss-crs-actions SHA-pin CI\nCC BY 4.0 report + SIG talk",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 164,
+      "x": 722,
+      "y": 104
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 50,
+      "id": "rect-f4-note",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 679988,
+      "strokeColor": "#e67700",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 872,
+      "x": 24,
+      "y": 252
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 30,
+      "id": "txt-f4-note",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 128315,
+      "strokeColor": "#d9480f",
+      "strokeWidth": 1,
+      "text": "Compute Backing Already Validated: Local Ollama + $1,000 Meta Model API (meta/muse-*)\nUses active meta/ prefix (skipping retired meta_llama/ null pricing) so llm_budget stays accurate across 100+ runs",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 852,
+      "x": 34,
+      "y": 264
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f4-a1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 822395,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 32,
+      "x": 218,
+      "y": 163
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f4-a2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 887764,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 32,
+      "x": 448,
+      "y": 163
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f4-a3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          32,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 568849,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 32,
+      "x": 680,
+      "y": 163
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 18,
+      "id": "arr-f4-a4",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "roughness": 1,
+      "seed": 875887,
+      "startArrowhead": null,
+      "strokeColor": "#d9480f",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 580,
+      "y": 234
+    }
+  ],
+  "files": {},
+  "source": "https://github.com/ashum9/oss-crs-remediation-eval",
+  "type": "excalidraw",
+  "version": 2
+}

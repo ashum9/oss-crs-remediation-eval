@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "oss-crs-remediation-eval: Calibrated Patch Validation, #648 Coordinator Records, verify_mcp, and Informal-vs-Formal CBMC Evaluation for OpenSSF OSS-CRS"
+message: "If you use this evaluation benchmark, #648 record schemas, or datasets, please cite this repository."
+type: software
+authors:
+  - family-names: Mishra
+    given-names: Ashutosh
+    alias: ashum9
+repository-code: "https://github.com/ashum9/oss-crs-remediation-eval"
+license: MIT
+version: "0.2.0"
+date-released: "2026-12-17"
+keywords:
+  - cyber-reasoning-system
+  - openssf
+  - oss-crs
+  - automated-program-repair
+  - cbmc
+  - bounded-model-checking
+  - mcp
+  - sarif

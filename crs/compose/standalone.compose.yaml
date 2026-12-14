@@ -1,0 +1,26 @@
+# OSS-CRS Compose configuration for standalone defensive remediation CRS.
+# Validated directly against upstream oss_crs CRSComposeConfig & LLM.validate_required_llms().
+
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "4G"
+
+crs-verified-remediator:
+  source:
+    local_path: .
+  cpuset: "2-3"
+  memory: "6G"
+  llm_budget: 5
+  additional_env:
+    REMEDIATOR_MODE: "validator-guided"
+    REMEDIATOR_MODEL: "claude-sonnet-4-6"
+    REMEDIATOR_MAX_ITERATIONS: "3"
+
+llm_config:
+  litellm:
+    mode: internal
+    internal:
+      config_path: ./crs/compose/litellm-config.yaml

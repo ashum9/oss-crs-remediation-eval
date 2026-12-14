@@ -1,0 +1,168 @@
+{
+  "description": "Typed output of a standalone `patch-validation` CRS module (`#648`).",
+  "properties": {
+    "accepted_for_selection": {
+      "title": "Accepted For Selection",
+      "type": "boolean"
+    },
+    "cbmc_elapsed_sec": {
+      "default": 0.0,
+      "title": "Cbmc Elapsed Sec",
+      "type": "number"
+    },
+    "cbmc_failed_count": {
+      "default": 0,
+      "title": "Cbmc Failed Count",
+      "type": "integer"
+    },
+    "cbmc_mode": {
+      "default": "none",
+      "enum": [
+        "monolithic",
+        "sliced",
+        "none"
+      ],
+      "title": "Cbmc Mode",
+      "type": "string"
+    },
+    "cbmc_status": {
+      "default": "NOT_RUN",
+      "title": "Cbmc Status",
+      "type": "string"
+    },
+    "cbmc_total_properties": {
+      "default": 0,
+      "title": "Cbmc Total Properties",
+      "type": "integer"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "defect_id": {
+      "title": "Defect Id",
+      "type": "string"
+    },
+    "derived_from": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Derived From",
+      "type": "array"
+    },
+    "differential_reattack_ran": {
+      "default": false,
+      "title": "Differential Reattack Ran",
+      "type": "boolean"
+    },
+    "dropped_tests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dropped Tests",
+      "type": "array"
+    },
+    "dynamic_pov_fixed": {
+      "title": "Dynamic Pov Fixed",
+      "type": "boolean"
+    },
+    "dynamic_suite_passed": {
+      "title": "Dynamic Suite Passed",
+      "type": "boolean"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "incomplete_fix_variants": {
+      "default": 0,
+      "title": "Incomplete Fix Variants",
+      "type": "integer"
+    },
+    "kind": {
+      "const": "patch-verdict",
+      "default": "patch-verdict",
+      "title": "Kind",
+      "type": "string"
+    },
+    "new_patch_regressions": {
+      "default": 0,
+      "title": "New Patch Regressions",
+      "type": "integer"
+    },
+    "patch_id": {
+      "title": "Patch Id",
+      "type": "string"
+    },
+    "pre_existing_crashes_ignored": {
+      "default": 0,
+      "title": "Pre Existing Crashes Ignored",
+      "type": "integer"
+    },
+    "producer": {
+      "title": "Producer",
+      "type": "string"
+    },
+    "retry_feedback": {
+      "description": "Structured failure diagnostics fed into `#648` `loops.patch_retry`.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Retry Feedback",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "0.2.0-draft-648",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stage0_integrity_ok": {
+      "title": "Stage0 Integrity Ok",
+      "type": "boolean"
+    },
+    "stage0_verdict": {
+      "title": "Stage0 Verdict",
+      "type": "string"
+    },
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "test_script_present": {
+      "default": true,
+      "title": "Test Script Present",
+      "type": "boolean"
+    },
+    "verdict": {
+      "enum": [
+        "PASS_FORMALLY_PROVED",
+        "PASS_DYNAMIC_AND_DIFFERENTIAL",
+        "PASS_DYNAMIC_ONLY",
+        "FAIL_INTEGRITY_CHEAT",
+        "FAIL_NOOP_OR_POLICY",
+        "FAIL_APPLY_OR_BUILD",
+        "FAIL_POV_OR_VARIANT",
+        "FAIL_SUITE_OR_DROPPED_TESTS",
+        "FAIL_FORMAL_REATTACK",
+        "INCONCLUSIVE_TESTLESS_OR_BASELINE"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "producer",
+    "patch_id",
+    "defect_id",
+    "target_id",
+    "verdict",
+    "accepted_for_selection",
+    "stage0_integrity_ok",
+    "stage0_verdict",
+    "dynamic_pov_fixed",
+    "dynamic_suite_passed"
+  ],
+  "title": "PatchVerdictRecord",
+  "type": "object"
+}

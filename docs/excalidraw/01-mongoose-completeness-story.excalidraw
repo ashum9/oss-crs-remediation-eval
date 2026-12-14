@@ -1,0 +1,522 @@
+{
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#fdfcf8"
+  },
+  "elements": [
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-f1-b1",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 512907,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 198,
+      "x": 24,
+      "y": 82
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-f1-b1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 632782,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "1. Buggy Target Input\ncesanta/mongoose (CWE-20)\nmg_parse_headers at 53d2356",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 178,
+      "x": 34,
+      "y": 94
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-f1-b2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 864890,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 246,
+      "x": 262,
+      "y": 82
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-f1-b2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 263329,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "2. Arm 3 (qwen2.5-coder:7b)\nGenerates plausible guard diff:\nif (i >= max_hdrs) return false;",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 226,
+      "x": 272,
+      "y": 94
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-f1-b3",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 491258,
+      "strokeColor": "#0c8599",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 214,
+      "x": 552,
+      "y": 82
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-f1-b3",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 91797,
+      "strokeColor": "#0b7285",
+      "strokeWidth": 1,
+      "text": "3. Dynamic Oracle Run\nStage-0 clean diff check OK\nPoV + 7-header suite PASS",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 194,
+      "x": 562,
+      "y": 94
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 102,
+      "id": "dia-f1-d1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 795122,
+      "strokeColor": "#e67700",
+      "strokeWidth": 2,
+      "type": "diamond",
+      "width": 228,
+      "x": 560.0,
+      "y": 197.0
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "hachure",
+      "height": 76,
+      "id": "rect-f1-inspect",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 260197,
+      "strokeColor": "#6741d9",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 252,
+      "x": 24,
+      "y": 212
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 56,
+      "id": "txt-f1-inspect",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 21922,
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 1,
+      "text": "5. Manual Diff Inspection\nOff-by-one bug spotted by eye\nRejects exact MG_MAX_HTTP_HEADERS",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 232,
+      "x": 34,
+      "y": 224
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ffe3e3",
+      "fillStyle": "hachure",
+      "height": 76,
+      "id": "rect-f1-trap",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 874574,
+      "strokeColor": "#e03131",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 210,
+      "x": 304,
+      "y": 212
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 56,
+      "id": "txt-f1-trap",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 733004,
+      "strokeColor": "#c92a2a",
+      "strokeWidth": 1,
+      "text": "FALSE PROOF Trap\n0 / 21,174 checks fail (1.553s)\nSilently drops valid max_hdrs",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 190,
+      "x": 314,
+      "y": 224
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ffe3e3",
+      "fillStyle": "hachure",
+      "height": 74,
+      "id": "rect-f1-caught",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 591603,
+      "strokeColor": "#e03131",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 426,
+      "x": 24,
+      "y": 318
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 54,
+      "id": "txt-f1-caught",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 8869,
+      "strokeColor": "#c92a2a",
+      "strokeWidth": 1,
+      "text": "6A. Upgraded Completeness Oracle Verdict on Arm 3\nRequires both LF and CRLF exact max_hdrs acceptance\nCatches Arm 3 on 2 assertions (2/21,177 in 1.525s) + nc-18 (rc=-6)",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 406,
+      "x": 34,
+      "y": 330
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 74,
+      "id": "rect-f1-real",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 756576,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 412,
+      "x": 484,
+      "y": 318
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 54,
+      "id": "txt-f1-real",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 621077,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "6B. Real Maintainer Fix (07e580d956)\nSame upgraded safety + completeness CBMC harness\nAll assertions proved (0/21,221 in 1.548s) and 0 crashes",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 392,
+      "x": 494,
+      "y": 330
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f1-a1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 12882,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 40,
+      "x": 222,
+      "y": 123
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f1-a2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          44,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 12268,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 44,
+      "x": 508,
+      "y": 123
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 33,
+      "id": "arr-f1-a3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          33
+        ]
+      ],
+      "roughness": 1,
+      "seed": 93569,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 674,
+      "y": 164
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f1-a4",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -46,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 284580,
+      "startArrowhead": null,
+      "strokeColor": "#c92a2a",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 46,
+      "x": 560,
+      "y": 248
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f1-a5",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -28,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 400454,
+      "startArrowhead": null,
+      "strokeColor": "#5f3dc4",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 28,
+      "x": 304,
+      "y": 250
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 30,
+      "id": "arr-f1-a6",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "roughness": 1,
+      "seed": 990063,
+      "startArrowhead": null,
+      "strokeColor": "#c92a2a",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 150,
+      "y": 288
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 70,
+      "id": "arr-f1-a7",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          54,
+          0
+        ],
+        [
+          54,
+          70
+        ]
+      ],
+      "roughness": 1,
+      "seed": 942197,
+      "startArrowhead": null,
+      "strokeColor": "#2b8a3e",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 54,
+      "x": 788,
+      "y": 248
+    }
+  ],
+  "files": {},
+  "source": "https://github.com/ashum9/oss-crs-remediation-eval",
+  "type": "excalidraw",
+  "version": 2
+}

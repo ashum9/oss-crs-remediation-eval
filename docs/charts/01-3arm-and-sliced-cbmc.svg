@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 476" width="920" height="476" role="img" aria-label="3-Arm Air-Gapped Experiment, Spec-Completeness Audit, and Sliced CBMC 6.11">
+  <title>3-Arm Air-Gapped Experiment, Spec-Completeness Audit, and Sliced CBMC 6.11</title>
+  <defs><style>
+    .kicker { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0F766E; letter-spacing: 0.08em; }
+    .title { font: 700 18.8px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #141413; letter-spacing: -0.02em; }
+    .sub { font: 400 12px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #52524E; }
+    .sec { font: 700 12.6px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .lbl { font: 600 11.4px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #262624; }
+    .sm { font: 400 10.6px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #575753; }
+    .val { font: 700 11.4px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .foot { font: 400 10px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #6B6B66; }
+  </style></defs>
+  <rect x="0" y="0" width="920" height="476" rx="12" fill="#FAF9F6" stroke="#E5E2DC"/>
+  <text x="36" y="34" class="kicker">OPENSSF OSS-CRS · INFORMAL PROOF VS. FORMAL CBMC 6.11</text>
+  <text x="36" y="59" class="title">Function-Level CBMC Slicing Proves 5/6 Real CVEs &amp; Exposes Safety-Only Spec Gaps</text>
+  <text x="36" y="80" class="sub">Left: Live air-gapped qwen2.5-coder:7b (6 pinned C CVEs) · Right: Monolithic vs. source-extracted CBMC 6.11.0 wall-clock</text>
+  <rect x="36" y="102" width="424" height="328" rx="10" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <rect x="476" y="102" width="408" height="328" rx="10" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <text x="54" y="128" class="sec" fill="#1C1C1A">A. Live 3-Arm Air-Gapped Run (qwen2.5-coder:7b)</text>
+  <rect x="54" y="146" width="388" height="78" rx="8" fill="#FAF9F6" stroke="#64748B" stroke-opacity="0.45"/>
+  <rect x="54" y="146" width="6" height="78" rx="3" fill="#64748B"/>
+  <text x="70" y="168" class="sec" fill="#64748B">Arm 1: baseline-plain</text>
+  <text x="430" y="168" text-anchor="end" class="val" fill="#141413">11,070 tok</text>
+  <text x="70" y="188" class="lbl">1/6 dyn pass · 1 PoV-overfit caught · 187s</text>
+  <text x="70" y="206" class="sm">Oracle rejection burden: 3/4 (75% FP/cheat)</text>
+  <rect x="54" y="236" width="388" height="78" rx="8" fill="#FAF9F6" stroke="#2563EB" stroke-opacity="0.45"/>
+  <rect x="54" y="236" width="6" height="78" rx="3" fill="#2563EB"/>
+  <text x="70" y="258" class="sec" fill="#2563EB">Arm 2: informal-proof-crs</text>
+  <text x="430" y="258" text-anchor="end" class="val" fill="#141413">31,368 tok</text>
+  <text x="70" y="278" class="lbl">1/6 dyn pass · 1 PoV-overfit caught · 847s</text>
+  <text x="70" y="296" class="sm">Oracle rejection burden: 0/1 (0% FP/cheat)</text>
+  <rect x="54" y="326" width="388" height="78" rx="8" fill="#FAF9F6" stroke="#0F766E" stroke-opacity="0.45"/>
+  <rect x="54" y="326" width="6" height="78" rx="3" fill="#0F766E"/>
+  <text x="70" y="348" class="sec" fill="#0F766E">Arm 3: formal-cbmc-lldb-crs</text>
+  <text x="430" y="348" text-anchor="end" class="val" fill="#141413">51,579 tok</text>
+  <text x="70" y="368" class="lbl">1/6 dyn pass · 0 PoV-overfit caught · 921s</text>
+  <text x="70" y="386" class="sm">Safety-only CBMC passed; completeness spec caught 2 reg</text>
+  <text x="494" y="128" class="sec" fill="#1C1C1A">B. Monolithic vs. Source-Extracted CBMC 6.11.0</text>
+  <text x="494" y="152" class="lbl">zlib CVE-2022-37434 (monolithic)</text>
+  <text x="862" y="152" text-anchor="end" class="val" fill="#B91C1C">TIMEOUT 12.01s</text>
+  <rect x="494" y="159" width="368" height="12" rx="4" fill="#F1EFEA"/>
+  <rect x="494" y="159" width="365.4" height="12" rx="4" fill="#B91C1C"/>
+  <text x="494" y="196" class="lbl">zlib case EXTRA: slice (1eb7682)</text>
+  <text x="862" y="196" text-anchor="end" class="val" fill="#0F766E">PROVED 0.43s (27.9x)</text>
+  <rect x="494" y="203" width="368" height="12" rx="4" fill="#F1EFEA"/>
+  <rect x="494" y="203" width="13.1" height="12" rx="4" fill="#0F766E"/>
+  <text x="494" y="240" class="lbl">cJSON #800 parse_object (monolithic)</text>
+  <text x="862" y="240" text-anchor="end" class="val" fill="#B91C1C">TIMEOUT 12.01s</text>
+  <rect x="494" y="247" width="368" height="12" rx="4" fill="#F1EFEA"/>
+  <rect x="494" y="247" width="365.1" height="12" rx="4" fill="#B91C1C"/>
+  <text x="494" y="284" class="lbl">cJSON #800 guard slice (3ef4e4e)</text>
+  <text x="862" y="284" text-anchor="end" class="val" fill="#0F766E">PROVED 0.15s (81.1x)</text>
+  <rect x="494" y="291" width="368" height="12" rx="4" fill="#F1EFEA"/>
+  <rect x="494" y="291" width="8.0" height="12" rx="4" fill="#0F766E"/>
+  <text x="494" y="328" class="lbl">mongoose 07e580d9 (full spec)</text>
+  <text x="862" y="328" text-anchor="end" class="val" fill="#0F766E">PROVED 1.51s (21,221)</text>
+  <rect x="494" y="335" width="368" height="12" rx="4" fill="#F1EFEA"/>
+  <rect x="494" y="335" width="45.8" height="12" rx="4" fill="#0F766E"/>
+  <text x="494" y="372" class="lbl">cJSON #991 &amp; minizip cae4af4</text>
+  <text x="862" y="372" text-anchor="end" class="val" fill="#0F766E">PROVED 0.22s–0.29s</text>
+  <rect x="494" y="379" width="368" height="12" rx="4" fill="#F1EFEA"/>
+  <rect x="494" y="379" width="8.9" height="12" rx="4" fill="#0F766E"/>
+  <text x="36" y="454" class="foot">Sources: results/live_ollama_experiment.json, real_cves_audit.json, calibrated_oracle_audit.json (Apple Silicon arm64, clang ASan/UBSan, cbmc 6.11.0).</text>
+</svg>

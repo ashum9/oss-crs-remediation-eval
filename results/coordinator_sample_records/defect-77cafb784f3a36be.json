@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "defect",
+  "id": "defect-77cafb784f3a36be",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "finding-fdc9478794a8bf29"
+  ],
+  "correlation_guid": "2f01e49d-eeca-561c-bfda-96c79f3c2f10",
+  "target_id": "mongoose-http-header-bounds",
+  "cwe": "CWE-20",
+  "summary": "Silent HTTP header table truncation beyond MG_MAX_HTTP_HEADERS in mg_http_parse_headers (symbol mg_http_parse_headers)",
+  "finding_ids": [
+    "finding-fdc9478794a8bf29"
+  ],
+  "pov_ids": [],
+  "labels": [
+    "sarif-310-bridged",
+    "error"
+  ]
+}

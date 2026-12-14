@@ -1,0 +1,679 @@
+{
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#fdfcf8"
+  },
+  "elements": [
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f3-l1a",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1232,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 242,
+      "x": 24,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f3-l1a",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 374782,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "L1A. Host & Preflight\nossf/oss-crs@39592dc YAMLs\nBlocks 0G mem (#568) & bad cpusets",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 222,
+      "x": 34,
+      "y": 90
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f3-l1b",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 154135,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 244,
+      "x": 280,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f3-l1b",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 687916,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "L1B. libCRS & builder-sidecar\napply-patch-build / run-pov\nRefuses empty test suites (#595)",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 224,
+      "x": 290,
+      "y": 90
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f3-l1c",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 180062,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 236,
+      "x": 538,
+      "y": 78
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f3-l1c",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 304319,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "L1C. #310 SARIF & LiteLLM\ncorrelationGuid + SQLite index\nOllama 7B or Meta meta/muse-*",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 216,
+      "x": 548,
+      "y": 90
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e6fcf5",
+      "fillStyle": "hachure",
+      "height": 66,
+      "id": "rect-f3-l2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 93333,
+      "strokeColor": "#0c8599",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 750,
+      "x": 24,
+      "y": 184
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 46,
+      "id": "txt-f3-l2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 787612,
+      "strokeColor": "#0b7285",
+      "strokeWidth": 1,
+      "text": "LAYER 2 \u00b7 Standalone verify_mcp Sidecar (http://verify_mcp:3102/mcp, python3 -I)\n7 tools: lldb_crash_slice | cbmc_verify | verify_patch_integrity | check_test_identity | sarif | verdict | clang_sa\nSecurity: --workspace-root confinement, 2 MiB body cap, strict symbol regex, CBMC flag allowlist",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 730,
+      "x": 34,
+      "y": 196
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f3-g1",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 993882,
+      "strokeColor": "#e67700",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 176,
+      "x": 24,
+      "y": 276
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f3-g1",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 588571,
+      "strokeColor": "#d9480f",
+      "strokeWidth": 1,
+      "text": "Gate 1: Stage-0\nStrict git apply guard\nBlocks tests/ & NDEBUG",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 156,
+      "x": 34,
+      "y": 288
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f3-g2",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 842391,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 178,
+      "x": 214,
+      "y": 276
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f3-g2",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 74809,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "Gate 2: Dyn + #675\nASan/UBSan PoV + suite\nChecks Unity/CTest names",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 158,
+      "x": 224,
+      "y": 288
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f3-g3",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 505294,
+      "strokeColor": "#6741d9",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 178,
+      "x": 406,
+      "y": 276
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f3-g3",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 438462,
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 1,
+      "text": "Gate 3: Re-Attack #677\ntrace-pc-guard mutator\nUser-frame blame (0 FP)",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 158,
+      "x": 416,
+      "y": 288
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f3-g4",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 330084,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 176,
+      "x": 598,
+      "y": 276
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f3-g4",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 418251,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "Gate 4: LLDB + CBMC\nBatch lldb lines (5/6)\nSliced completeness proof",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 156,
+      "x": 608,
+      "y": 288
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 54,
+      "id": "rect-f3-l4",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 328549,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 750,
+      "x": 24,
+      "y": 374
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 34,
+      "id": "txt-f3-l4",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 849544,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "LAYER 4 \u00b7 #648 Typed Artifacts (6 JSON Schemas, 17 Linked Records)\nEmits PASS_FORMALLY_PROVED winner by diff SHA-256 & churn, OR counterexamples to loops.patch_retry",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 730,
+      "x": 34,
+      "y": 386
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 28,
+      "id": "arr-f3-a1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          28
+        ]
+      ],
+      "roughness": 1,
+      "seed": 304239,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 402,
+      "y": 156
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 26,
+      "id": "arr-f3-a2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "roughness": 1,
+      "seed": 70508,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 112,
+      "y": 250
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 26,
+      "id": "arr-f3-a3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "roughness": 1,
+      "seed": 676124,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 303,
+      "y": 250
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 26,
+      "id": "arr-f3-a4",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "roughness": 1,
+      "seed": 854654,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 495,
+      "y": 250
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 26,
+      "id": "arr-f3-a5",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ],
+      "roughness": 1,
+      "seed": 957922,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 686,
+      "y": 250
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f3-a6",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 198552,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 14,
+      "x": 200,
+      "y": 315
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f3-a7",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 833977,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 14,
+      "x": 392,
+      "y": 315
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f3-a8",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 477763,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 14,
+      "x": 584,
+      "y": 315
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 20,
+      "id": "arr-f3-a9",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          20
+        ]
+      ],
+      "roughness": 1,
+      "seed": 217536,
+      "startArrowhead": null,
+      "strokeColor": "#343a40",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 399,
+      "y": 354
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 284,
+      "id": "arr-f3-retry",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          92,
+          0
+        ],
+        [
+          92,
+          -284
+        ],
+        [
+          0,
+          -284
+        ]
+      ],
+      "roughness": 1,
+      "seed": 240314,
+      "startArrowhead": null,
+      "strokeColor": "#d9480f",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 92,
+      "x": 774,
+      "y": 401
+    }
+  ],
+  "files": {},
+  "source": "https://github.com/ashum9/oss-crs-remediation-eval",
+  "type": "excalidraw",
+  "version": 2
+}

@@ -1,0 +1,102 @@
+{
+  "properties": {
+    "added_lines": {
+      "default": 0,
+      "title": "Added Lines",
+      "type": "integer"
+    },
+    "arm": {
+      "default": "",
+      "title": "Arm",
+      "type": "string"
+    },
+    "canonical_diff_sha256": {
+      "title": "Canonical Diff Sha256",
+      "type": "string"
+    },
+    "completion_tokens": {
+      "default": 0,
+      "title": "Completion Tokens",
+      "type": "integer"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "defect_id": {
+      "title": "Defect Id",
+      "type": "string"
+    },
+    "derived_from": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Derived From",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "patch",
+      "default": "patch",
+      "title": "Kind",
+      "type": "string"
+    },
+    "model": {
+      "default": "",
+      "title": "Model",
+      "type": "string"
+    },
+    "patch_label": {
+      "title": "Patch Label",
+      "type": "string"
+    },
+    "patch_sha256": {
+      "title": "Patch Sha256",
+      "type": "string"
+    },
+    "producer": {
+      "title": "Producer",
+      "type": "string"
+    },
+    "prompt_tokens": {
+      "default": 0,
+      "title": "Prompt Tokens",
+      "type": "integer"
+    },
+    "removed_lines": {
+      "default": 0,
+      "title": "Removed Lines",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "0.2.0-draft-648",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "touched_files": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Touched Files",
+      "type": "array"
+    },
+    "wall_clock_sec": {
+      "default": 0.0,
+      "title": "Wall Clock Sec",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "producer",
+    "defect_id",
+    "patch_label",
+    "patch_sha256",
+    "canonical_diff_sha256"
+  ],
+  "title": "PatchRecord",
+  "type": "object"
+}

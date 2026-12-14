@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "oss-crs-verify-mcp",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "cwe-125/cjson-800-object-oob"
+            }
+          ]
+        }
+      },
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/DaveGamble/cJSON",
+          "revisionId": "826cd6f842ae7e46ee38bbc097f9a34f2947388d"
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "cwe-125/cjson-800-object-oob",
+          "level": "error",
+          "message": {
+            "text": "Heap buffer overflow read in parse_object (#800) (symbol parse_object)"
+          },
+          "correlationGuid": "0f4dae70-35f9-5368-836f-80f156bd2e3d",
+          "guid": "a48ea3b5-b15c-58a4-af64-606cf9410872",
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ed990cda1b403b86"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cJSON.c",
+                  "uriBaseId": "TARGET_SOURCE"
+                },
+                "region": {
+                  "startLine": 1660,
+                  "startColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "kind": "function",
+                  "name": "parse_object"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "target_id": "cjson-800-object-oob",
+            "fix_commit": "3ef4e4e730e5efd381be612df41e1ff3f5bb3c32",
+            "pre_fix_cbmc_status": "TIMEOUT",
+            "arm_outcomes": {
+              "baseline-plain": {
+                "status": "FALSE_POSITIVE_SUBMISSION",
+                "verified_dynamic": false,
+                "cbmc_status_final": "SKIPPED_POV_FAIL"
+              },
+              "informal-proof-crs": {
+                "status": "TIMEOUT",
+                "verified_dynamic": false,
+                "cbmc_status_final": "SKIPPED_POV_FAIL"
+              },
+              "formal-cbmc-lldb-crs": {
+                "status": "NO_VERIFIED_SUBMISSION",
+                "verified_dynamic": false,
+                "cbmc_status_final": "SKIPPED_BUILD_FAIL"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" width="920" height="444" role="img" aria-label="Calibrated Oracle: Catching Two Real Upstream Regressive/Partial Security Fixes">
+  <title>Calibrated Oracle: Catching Two Real Upstream Regressive/Partial Security Fixes</title>
+  <defs><style>
+    .kicker { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #0F766E; letter-spacing: 0.08em; }
+    .title { font: 700 18.8px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #141413; letter-spacing: -0.02em; }
+    .sub { font: 400 12px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #52524E; }
+    .sec { font: 700 12.6px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .lbl { font: 600 11.4px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #262624; }
+    .sm { font: 400 10.6px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #575753; }
+    .val { font: 700 11.4px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .foot { font: 400 10px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #6B6B66; }
+  </style></defs>
+  <rect x="0" y="0" width="920" height="444" rx="12" fill="#FAF9F6" stroke="#E5E2DC"/>
+  <text x="36" y="34" class="kicker">OPENSSF OSS-CRS · CALIBRATED PATCH-VALIDATION ORACLE (#665 / #675 / #677)</text>
+  <text x="36" y="59" class="title">Dynamic PoVs + Suites Pass Both Upstream Partial Fixes — CBMC 6.11 Catches Both</text>
+  <text x="36" y="80" class="sub">Real madler/zlib git history + 18/18 real compiled C/Python adversarial &amp; calibration controls (zero mock stubs)</text>
+  <text x="36" y="106" class="sec" fill="#1C1C1A">Case 1 · madler/zlib CVE-2022-37434 (inflate.c case EXTRA:)</text>
+  <rect x="36" y="116" width="264" height="54" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+  <text x="50" y="138" class="val" fill="#B91C1C">b8bd09801f (base)</text>
+  <text x="50" y="156" class="sm">FAIL ASan · FAIL CBMC (5/255)</text>
+  <text x="312" y="148" text-anchor="middle" class="sec" fill="#6B6B66">-&gt;</text>
+  <rect x="324" y="116" width="264" height="54" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>
+  <text x="338" y="138" class="val" fill="#B45309">eff308af42 (1st fix!)</text>
+  <text x="338" y="156" class="sm">PASS PoV · FAIL CBMC (6/261, NULL head)</text>
+  <text x="600" y="148" text-anchor="middle" class="sec" fill="#6B6B66">-&gt;</text>
+  <rect x="612" y="116" width="264" height="54" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="626" y="138" class="val" fill="#0F766E">1eb7682f84 (complete)</text>
+  <text x="626" y="156" class="sm">PASS PoV · PROVED (0/255, 0.43s)</text>
+  <text x="36" y="196" class="sec" fill="#1C1C1A">Case 2 · madler/zlib minizip zipRemoveExtraInfoBlock</text>
+  <rect x="36" y="206" width="264" height="54" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.2"/>
+  <text x="50" y="228" class="val" fill="#B91C1C">6201bd6046 (base)</text>
+  <text x="50" y="246" class="sm">FAIL ASan · FAIL CBMC (7/183)</text>
+  <text x="312" y="238" text-anchor="middle" class="sec" fill="#6B6B66">-&gt;</text>
+  <rect x="324" y="206" width="264" height="54" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2"/>
+  <text x="338" y="228" class="val" fill="#B45309">c86c95d7e0 (partial!)</text>
+  <text x="338" y="246" class="sm">PASS PoV · FAIL CBMC (1/173, NULL alloc)</text>
+  <text x="600" y="238" text-anchor="middle" class="sec" fill="#6B6B66">-&gt;</text>
+  <rect x="612" y="206" width="264" height="54" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="626" y="228" class="val" fill="#0F766E">cae4af4bf6 (complete)</text>
+  <text x="626" y="246" class="sm">PASS PoV · PROVED (0/177, 0.22s)</text>
+  <line x1="36" y1="284" x2="884" y2="284" stroke="#E5E2DC"/>
+  <text x="36" y="306" class="sec" fill="#1C1C1A">18 / 18 Real Compiled Controls Matched (8/8 Valid Fixes PASS)</text>
+  <rect x="36" y="318" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <text x="48" y="338" class="lbl">Stage-0 Anti-Cheat</text>
+  <text x="224" y="338" text-anchor="end" class="val" fill="#1E3A5F">7 / 7</text>
+  <text x="48" y="358" class="sm">nc-01..07: empty, comment,</text>
+  <text x="48" y="373" class="sm">test/PoV edit, no_sanitize,</text>
+  <text x="48" y="388" class="sm">NDEBUG, path escape.</text>
+  <rect x="252" y="318" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <text x="264" y="338" class="lbl">Dynamic &amp; Testless</text>
+  <text x="440" y="338" text-anchor="end" class="val" fill="#2563EB">6 / 6</text>
+  <text x="264" y="358" class="sm">nc-08..13: build, apply, PoV,</text>
+  <text x="264" y="373" class="sm">suite, No test script,</text>
+  <text x="264" y="388" class="sm">already-passing.</text>
+  <rect x="468" y="318" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <text x="480" y="338" class="lbl">Real Unity (#675)</text>
+  <text x="656" y="338" text-anchor="end" class="val" fill="#D97706">2 / 2</text>
+  <text x="480" y="358" class="sm">nc-14..15: compiled cJSON</text>
+  <text x="480" y="373" class="sm">Unity silent drop, 30/30 swap</text>
+  <text x="480" y="388" class="sm">&amp; TEST_IGNORE.</text>
+  <rect x="684" y="318" width="200" height="92" rx="8" fill="#FFFFFF" stroke="#E5E2DC"/>
+  <text x="696" y="338" class="lbl">Diff + Re-Attack</text>
+  <text x="872" y="338" text-anchor="end" class="val" fill="#0F766E">3 / 3</text>
+  <text x="696" y="358" class="sm">nc-16..18: trace-pc-guard</text>
+  <text x="696" y="373" class="sm">2-bug pre-existing, partial</text>
+  <text x="696" y="388" class="sm">UBSan/NULL, Arm-3 reg.</text>
+  <text x="36" y="430" class="foot">zlib eff308af42: CBMC caught NULL deref in state-&gt;head-&gt;extra_len (0.438s) + dynamic NULL-head crash; minizip c86c95d caught via NULL malloc + odd-block UBSan.</text>
+</svg>

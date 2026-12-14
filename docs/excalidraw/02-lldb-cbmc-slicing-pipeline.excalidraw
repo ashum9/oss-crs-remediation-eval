@@ -1,0 +1,403 @@
+{
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#fdfcf8"
+  },
+  "elements": [
+    {
+      "angle": 0,
+      "backgroundColor": "#f8f9fa",
+      "fillStyle": "hachure",
+      "height": 96,
+      "id": "rect-f2-root",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 169664,
+      "strokeColor": "#495057",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 176,
+      "x": 24,
+      "y": 152
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 76,
+      "id": "txt-f2-root",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 375085,
+      "strokeColor": "#212529",
+      "strokeWidth": 1,
+      "text": "Pinned C CVE + PoV\nzlib CVE-2022-37434\ncJSON #800, minizip\nmongoose, cJSON #991/1065",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 156,
+      "x": 34,
+      "y": 164
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ffe3e3",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-f2-mono",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 801704,
+      "strokeColor": "#e03131",
+      "strokeStyle": "dashed",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 264,
+      "x": 276,
+      "y": 76
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-f2-mono",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 793123,
+      "strokeColor": "#c92a2a",
+      "strokeWidth": 1,
+      "text": "Old Path: Monolithic CBMC\nRuns CBMC across whole parser\nState explosion on inflate & skip_ws",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 244,
+      "x": 286,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#fff9db",
+      "fillStyle": "hachure",
+      "height": 82,
+      "id": "rect-f2-oldres",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 652139,
+      "strokeColor": "#e67700",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 318,
+      "x": 576,
+      "y": 76
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 62,
+      "id": "txt-f2-oldres",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 359641,
+      "strokeColor": "#d9480f",
+      "strokeWidth": 1,
+      "text": "Before Slicing: Only 3 / 6 Proved\nzlib (12.013s) & cJSON #800 stall\ncJSON #1065 UAF needs heap alias model",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 298,
+      "x": 586,
+      "y": 88
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#e7f5ff",
+      "fillStyle": "hachure",
+      "height": 92,
+      "id": "rect-f2-slice",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 771620,
+      "strokeColor": "#1971c2",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 264,
+      "x": 276,
+      "y": 200
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 72,
+      "id": "txt-f2-slice",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 357565,
+      "strokeColor": "#1864ab",
+      "strokeWidth": 1,
+      "text": "New Path: LLDB + Source Slice\nBatch lldb auto-lines 5/6 CVEs\nVerbatim C slice keeps loop & guards",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 244,
+      "x": 286,
+      "y": 212
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#ebfbee",
+      "fillStyle": "hachure",
+      "height": 98,
+      "id": "rect-f2-fast",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 224178,
+      "strokeColor": "#2f9e44",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 318,
+      "x": 576,
+      "y": 186
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 78,
+      "id": "txt-f2-fast",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 605193,
+      "strokeColor": "#2b8a3e",
+      "strokeWidth": 1,
+      "text": "5 / 6 Proved + Speedups\nzlib 1eb7682f: 0.436s (27.6x, 0/255)\ncJSON #800: 0.149s (80.6x, 0/133)\ncJSON #1065 stays honest NO_HARNESS",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 298,
+      "x": 586,
+      "y": 198
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "#f3f0ff",
+      "fillStyle": "hachure",
+      "height": 78,
+      "id": "rect-f2-partial",
+      "opacity": 100,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 347101,
+      "strokeColor": "#6741d9",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "rectangle",
+      "width": 618,
+      "x": 276,
+      "y": 316
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "fontFamily": 5,
+      "fontSize": 15,
+      "height": 58,
+      "id": "txt-f2-partial",
+      "opacity": 100,
+      "roughness": 1,
+      "seed": 604179,
+      "strokeColor": "#5f3dc4",
+      "strokeWidth": 1,
+      "text": "Bonus Catch: Two Real Historical Upstream Partial Fixes Caught Post-PoV\nzlib first fix eff308af42 (passed PoV & example.c) -> NULL state->head->extra_len (6/261 FAIL + nc-17)\nminizip first fix c86c95d7e0 (passed PoV & suite) -> missing pNewHeader == NULL check (1/173 + UBSan)",
+      "textAlign": "center",
+      "type": "text",
+      "verticalAlign": "middle",
+      "width": 598,
+      "x": 286,
+      "y": 328
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 61,
+      "id": "arr-f2-a1",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          76,
+          -61
+        ]
+      ],
+      "roughness": 1,
+      "seed": 563671,
+      "startArrowhead": null,
+      "strokeColor": "#c92a2a",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 76,
+      "x": 200,
+      "y": 178
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 1.0,
+      "id": "arr-f2-a2",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          36,
+          0
+        ]
+      ],
+      "roughness": 1,
+      "seed": 823950,
+      "startArrowhead": null,
+      "strokeColor": "#d9480f",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 36,
+      "x": 540,
+      "y": 117
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 22,
+      "id": "arr-f2-a3",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          76,
+          22
+        ]
+      ],
+      "roughness": 1,
+      "seed": 226958,
+      "startArrowhead": null,
+      "strokeColor": "#1864ab",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 76,
+      "x": 200,
+      "y": 224
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 4,
+      "id": "arr-f2-a4",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          36,
+          -4
+        ]
+      ],
+      "roughness": 1,
+      "seed": 937042,
+      "startArrowhead": null,
+      "strokeColor": "#2b8a3e",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 36,
+      "x": 540,
+      "y": 240
+    },
+    {
+      "angle": 0,
+      "backgroundColor": "transparent",
+      "endArrowhead": "arrow",
+      "fillStyle": "solid",
+      "height": 24,
+      "id": "arr-f2-a5",
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          24
+        ]
+      ],
+      "roughness": 1,
+      "seed": 588543,
+      "startArrowhead": null,
+      "strokeColor": "#5f3dc4",
+      "strokeStyle": "solid",
+      "strokeWidth": 2,
+      "type": "arrow",
+      "width": 1.0,
+      "x": 408,
+      "y": 292
+    }
+  ],
+  "files": {},
+  "source": "https://github.com/ashum9/oss-crs-remediation-eval",
+  "type": "excalidraw",
+  "version": 2
+}

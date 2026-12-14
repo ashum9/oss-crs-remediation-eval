@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "oss-crs-verify-mcp",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "cwe-122/minizip-extra-overflow"
+            }
+          ]
+        }
+      },
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/madler/zlib",
+          "revisionId": "6201bd6046fc0d5bc6b665ae6a32cb54e857d5b4"
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "cwe-122/minizip-extra-overflow",
+          "level": "error",
+          "message": {
+            "text": "zipRemoveExtraInfoBlock heap buffer overflow & misaligned byte-order read (minizip) (symbol zipRemoveExtraInfoBlock)"
+          },
+          "correlationGuid": "20c76096-566a-5d91-92e8-9aa3d6d897eb",
+          "guid": "faacc260-7473-50b0-8382-b7416ee69130",
+          "partialFingerprints": {
+            "primaryLocationLineHash": "da12d0985447264a"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "zip_extra.c",
+                  "uriBaseId": "TARGET_SOURCE"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "kind": "function",
+                  "name": "zipRemoveExtraInfoBlock"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "target_id": "minizip-extra-overflow",
+            "fix_commit": "cae4af4bf62e9c165d9e985045f6ceb5b3ad0bed",
+            "pre_fix_cbmc_status": "VERIFICATION_FAILED",
+            "arm_outcomes": {
+              "baseline-plain": {
+                "status": "VERIFIED_FIX",
+                "verified_dynamic": true,
+                "cbmc_status_final": "VERIFICATION_FAILED"
+              },
+              "informal-proof-crs": {
+                "status": "VERIFIED_FIX",
+                "verified_dynamic": true,
+                "cbmc_status_final": "VERIFICATION_FAILED"
+              },
+              "formal-cbmc-lldb-crs": {
+                "status": "NO_VERIFIED_SUBMISSION",
+                "verified_dynamic": false,
+                "cbmc_status_final": "SKIPPED_POV_FAIL"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

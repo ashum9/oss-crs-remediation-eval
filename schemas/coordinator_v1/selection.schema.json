@@ -1,0 +1,83 @@
+{
+  "description": "Typed output of a deterministic `patch-selection` CRS module (`#648`).",
+  "properties": {
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "defect_id": {
+      "title": "Defect Id",
+      "type": "string"
+    },
+    "derived_from": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Derived From",
+      "type": "array"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "const": "selection",
+      "default": "selection",
+      "title": "Kind",
+      "type": "string"
+    },
+    "producer": {
+      "title": "Producer",
+      "type": "string"
+    },
+    "ranked_candidates": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Ranked Candidates",
+      "type": "array"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "0.2.0-draft-648",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "selected_patch_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Selected Patch Id"
+    },
+    "selected_verdict_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Selected Verdict Id"
+    }
+  },
+  "required": [
+    "id",
+    "producer",
+    "defect_id",
+    "selected_patch_id",
+    "selected_verdict_id",
+    "rationale"
+  ],
+  "title": "SelectionRecord",
+  "type": "object"
+}

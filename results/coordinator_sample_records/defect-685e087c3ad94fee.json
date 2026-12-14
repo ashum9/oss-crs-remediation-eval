@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "defect",
+  "id": "defect-685e087c3ad94fee",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "finding-9c55ddd8334d26af"
+  ],
+  "correlation_guid": "8562b633-57a4-5310-ab43-c574a9307f9a",
+  "target_id": "cjson-991-null-deref",
+  "cwe": "CWE-476",
+  "summary": "NULL pointer dereference in cJSON_SetNumberHelper (#991) (symbol cJSON_SetNumberHelper)",
+  "finding_ids": [
+    "finding-9c55ddd8334d26af"
+  ],
+  "pov_ids": [],
+  "labels": [
+    "sarif-310-bridged",
+    "error"
+  ]
+}

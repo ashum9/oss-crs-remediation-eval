@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "defect",
+  "id": "defect-90cbd742bd2b6481",
+  "producer": "crs-patch-validation/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "finding-7fda0d055d7fc6e9"
+  ],
+  "correlation_guid": "b336e519-fa82-5be3-a13a-e84a6bed2c72",
+  "target_id": "cjson-1065-merge-patch-uaf",
+  "cwe": "CWE-416",
+  "summary": "Heap use-after-free in merge_patch when patch is subtree of target (#1065) (symbol merge_patch)",
+  "finding_ids": [
+    "finding-7fda0d055d7fc6e9"
+  ],
+  "pov_ids": [],
+  "labels": [
+    "sarif-310-bridged",
+    "error"
+  ]
+}

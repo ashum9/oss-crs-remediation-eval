@@ -1,0 +1,38 @@
+# Head-to-head OSS-CRS comparison compose: baseline single-shot vs.
+# validator-guided defensive remediation CRS under identical hardware & budget caps.
+# Validated directly against upstream oss_crs CRSComposeConfig & LLM.validate_required_llms().
+
+run_env: local
+docker_registry: local
+
+oss_crs_infra:
+  cpuset: "0-1"
+  memory: "4G"
+
+baseline-single-shot:
+  source:
+    local_path: .
+  cpuset: "2-5"
+  memory: "8G"
+  llm_budget: 5
+  additional_env:
+    REMEDIATOR_MODE: "baseline-single-shot"
+    REMEDIATOR_MODEL: "claude-sonnet-4-6"
+    REMEDIATOR_MAX_ITERATIONS: "1"
+
+validator-guided-remediator:
+  source:
+    local_path: .
+  cpuset: "6-9"
+  memory: "8G"
+  llm_budget: 5
+  additional_env:
+    REMEDIATOR_MODE: "validator-guided"
+    REMEDIATOR_MODEL: "claude-sonnet-4-6"
+    REMEDIATOR_MAX_ITERATIONS: "3"
+
+llm_config:
+  litellm:
+    mode: internal
+    internal:
+      config_path: ./crs/compose/litellm-config.yaml

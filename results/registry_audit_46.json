@@ -1,0 +1,90 @@
+{
+  "coordinator_648_new_type_entries": 0,
+  "coordinator_648_record_contract_entries": 0,
+  "duplicate_module_names": {
+    "crs-libfuzzer": [
+      "crs-libfuzzer.yaml",
+      "test-local.yaml"
+    ]
+  },
+  "has_source_subpath": 0,
+  "local_test_fixtures": 2,
+  "mcp_builtin_servers": 0,
+  "mcp_registry_dir_exists": false,
+  "multi_type_entries": 0,
+  "mutable_ref_count": 44,
+  "non_main_refs": [
+    {
+      "file": "atlantis-c-deepgen.yaml",
+      "ref": "deepgen"
+    },
+    {
+      "file": "buttercup-seed-gen.yaml",
+      "ref": "feat/seedgen"
+    },
+    {
+      "file": "crs-bug-finding-template.yaml",
+      "ref": "snapshot"
+    },
+    {
+      "file": "crs-jazzer.yaml",
+      "ref": "jazzer"
+    },
+    {
+      "file": "crs-shellphish-aijon.yaml",
+      "ref": "crs-shellphish-aijon"
+    },
+    {
+      "file": "crs-shellphish-c-fuzzers-aflpp.yaml",
+      "ref": "crs-shellphish-c-fuzzers-aflpp"
+    },
+    {
+      "file": "crs-shellphish-c-fuzzers-libfuzzer.yaml",
+      "ref": "crs-shellphish-c-fuzzers-libfuzzer"
+    },
+    {
+      "file": "crs-shellphish-discoveryguy.yaml",
+      "ref": "crs-shellphish-discoveryguy"
+    },
+    {
+      "file": "crs-shellphish-grammar.yaml",
+      "ref": "crs-shellphish-grammar"
+    },
+    {
+      "file": "crs-shellphish-jvm-fuzzers.yaml",
+      "ref": "crs-shellphish-jvm-fuzzers"
+    },
+    {
+      "file": "crs-shellphish-quickseed.yaml",
+      "ref": "crs-shellphish-quickseed"
+    },
+    {
+      "file": "fuzzing-brain.yaml",
+      "ref": "port-to-oss-crs"
+    },
+    {
+      "file": "roboduck.yaml",
+      "ref": "feat/oss-crs-port"
+    },
+    {
+      "file": "test-local.yaml",
+      "ref": "test-local"
+    }
+  ],
+  "oss_crs_head": "39592dc",
+  "remote_entries": 44,
+  "schema_version": "2.0.0",
+  "sha_pinned_count": 0,
+  "total_yaml_files": 46,
+  "tracks_main_branch": 30,
+  "type_counts": {
+    "auditing": 1,
+    "bug-finding": 27,
+    "bug-finding-triage": 3,
+    "bug-fixing": 10,
+    "bug-fixing-ensemble": 1,
+    "harness-gen": 3,
+    "seed-filter": 1
+  },
+  "unique_remote_repo_urls": 36
+}

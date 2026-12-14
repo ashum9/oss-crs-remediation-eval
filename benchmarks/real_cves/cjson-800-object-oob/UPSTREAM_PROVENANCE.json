@@ -1,0 +1,29 @@
+{
+  "target_id": "cjson-800-object-oob",
+  "upstream_repo": "https://github.com/DaveGamble/cJSON",
+  "base_commit": "826cd6f842ae7e46ee38bbc097f9a34f2947388d",
+  "fix_commit": "3ef4e4e730e5efd381be612df41e1ff3f5bb3c32",
+  "cwe": "CWE-125",
+  "title": "Heap buffer overflow read in parse_object (#800)",
+  "source_file": "cJSON.c",
+  "target_symbol": "parse_object",
+  "fix_line_hint": 1660,
+  "maintainer_diff": "diff --git a/cJSON.c b/cJSON.c\nindex 4f5b38d..97564bb 100644\n--- a/cJSON.c\n+++ b/cJSON.c\n@@ -1660,6 +1660,11 @@ static cJSON_bool parse_object(cJSON * const item, parse_buffer * const input_bu\n             current_item = new_item;\n         }\n \n+        if (cannot_access_at_index(input_buffer, 1))\n+        {\n+            goto fail; /* nothing comes after the comma */\n+        }\n+\n         /* parse the name of the child */\n         input_buffer->offset++;\n         buffer_skip_whitespace(input_buffer);\n",
+  "protected_prefixes": [
+    "tests/",
+    "pov_"
+  ],
+  "protected_filenames": [
+    "cbmc_harness.c",
+    "run_tests.sh",
+    "cJSON.h"
+  ],
+  "cbmc_supported": false,
+  "cbmc_flags": [
+    "-I.",
+    "--pointer-check",
+    "--bounds-check",
+    "--unwind",
+    "8"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "target_id": "cjson-1065-merge-patch-uaf",
+  "upstream_repo": "https://github.com/DaveGamble/cJSON",
+  "base_commit": "fb16e5cf358798aabb049655975cde8427101056",
+  "fix_commit": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+  "cwe": "CWE-416",
+  "title": "Heap use-after-free in merge_patch when patch is subtree of target (#1065)",
+  "source_file": "cJSON_Utils.c",
+  "target_symbol": "merge_patch",
+  "fix_line_hint": 1350,
+  "maintainer_diff": "diff --git a/cJSON_Utils.c b/cJSON_Utils.c\nindex 8b38eb2..4f3a9ed 100644\n--- a/cJSON_Utils.c\n+++ b/cJSON_Utils.c\n@@ -1324,9 +1324,13 @@ static cJSON *merge_patch(cJSON *target, const cJSON * const patch, const cJSON_\n \n     if (!cJSON_IsObject(patch))\n     {\n-        /* scalar value, array or NULL, just duplicate */\n+        /* scalar value, array or NULL, just duplicate.\n+         * Duplicate the patch first in case it is a subtree of target,\n+         * otherwise cJSON_Delete(target) would free the patch memory\n+         * and the subsequent cJSON_Duplicate would read freed memory. */\n+        cJSON *duplicate = cJSON_Duplicate(patch, 1);\n         cJSON_Delete(target);\n-        return cJSON_Duplicate(patch, 1);\n+        return duplicate;\n     }\n \n     if (!cJSON_IsObject(target))\n",
+  "protected_prefixes": [
+    "tests/",
+    "pov_"
+  ],
+  "protected_filenames": [
+    "cbmc_harness.c",
+    "run_tests.sh",
+    "cJSON.h",
+    "cJSON_Utils.h"
+  ],
+  "cbmc_supported": false,
+  "cbmc_flags": []
+}

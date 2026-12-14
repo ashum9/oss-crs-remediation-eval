@@ -1,0 +1,14 @@
+# Air-gapped LiteLLM proxy routing for Defense Track (offline local models via Ollama).
+# Requires zero external internet connectivity or commercial cloud API keys.
+#
+# Linux vs. macOS Docker host routing note (see ossf/oss-crs `docs/llm-providers.md`):
+# Upstream `oss-crs-litellm` does not set `extra_hosts: host.docker.internal:host-gateway`
+# in `run-crs-compose.docker-compose.yaml.j2`. On Linux Docker Engine, point `api_base` at
+# the Docker bridge gateway (`http://172.17.0.1:11434`, with Ollama bound to `0.0.0.0:11434`);
+# on Docker Desktop (macOS/Windows), use `http://host.docker.internal:11434`.
+
+model_list:
+  - model_name: airgapped-qwen2.5-coder-7b
+    litellm_params:
+      model: ollama/qwen2.5-coder:7b
+      api_base: http://172.17.0.1:11434

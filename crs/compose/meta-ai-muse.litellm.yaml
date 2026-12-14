@@ -1,0 +1,24 @@
+# Active Meta Model API (https://api.meta.ai/v1) LiteLLM routing for multi-tier OSS-CRS scaling.
+# Verified against upstream ossf/oss-crs pinned LiteLLM v1.109.1 (`model_prices_and_context_window.json`):
+#   - `meta/muse-spark-1.3`:  $1.25 / $4.25 per 1M input/output tokens
+#   - `meta/muse-wonder-1.0`: $4.00 / $20.00 per 1M input/output tokens
+# Uses `os.environ/META_API_KEY` only (zero hardcoded keys).
+#
+# Important Dec 2026 API notes:
+#   1. Meta retired the first-party Llama API (`api.llama.com`, LiteLLM `meta_llama/`) on
+#      July 6, 2026, and `meta_llama/*` entries in LiteLLM v1.109.1 carry `null` token prices
+#      (which would log $0.00 spend and disable `llm_budget` enforcement).
+#   2. `meta/muse-spark-1.3-contributor` and `1.2-contributor` were shut down on Dec 16, 2026.
+#   3. To evaluate open-weight Llama models via a 3rd-party OpenAI-compatible host (vLLM/Together/
+#      Fireworks), add an `openai/<model>` entry with `api_base` and explicit
+#      `model_info.input_cost_per_token` / `output_cost_per_token`.
+
+model_list:
+  - model_name: meta-muse-spark-1.3
+    litellm_params:
+      model: meta/muse-spark-1.3
+      api_key: os.environ/META_API_KEY
+  - model_name: meta-muse-wonder-1.0
+    litellm_params:
+      model: meta/muse-wonder-1.0
+      api_key: os.environ/META_API_KEY

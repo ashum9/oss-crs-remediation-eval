@@ -1,0 +1,49 @@
+name: crs-verified-remediator
+type:
+  - bug-fixing
+version: "0.2.0"
+docker_registry: "local"
+
+target_build_phase:
+  - name: default-build
+    dockerfile: oss-crs-infra:default-builder
+    outputs:
+      - build
+      - src
+
+crs_run_phase:
+  remediator:
+    dockerfile: oss-crs/docker-compose/remediator.Dockerfile
+    target_dependent: false
+    additional_env:
+      REMEDIATOR_MAX_ITERATIONS: "3"
+      REMEDIATOR_STRICT_INTEGRITY: "true"
+
+supported_target:
+  mode:
+    - full
+    - delta
+  language:
+    - c
+    - c++
+    - python
+  sanitizer:
+    - address
+    - undefined
+  architecture:
+    - x86_64
+    - aarch64
+  fuzzing_engine:
+    - libfuzzer
+    - none
+
+# Intentionally empty so this CRS works across all LiteLLM routing profiles
+# (Anthropic/OpenAI, air-gapped Ollama Defense Track, and Meta Model API `meta/muse-*`).
+required_llms: []
+
+required_inputs:
+  - pov
+  - report
+
+required_envs:
+  - REMEDIATOR_MODE

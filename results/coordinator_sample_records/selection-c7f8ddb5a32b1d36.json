@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.2.0-draft-648",
+  "kind": "selection",
+  "id": "selection-c7f8ddb5a32b1d36",
+  "producer": "crs-patch-selection/0.2.0",
+  "created_at": "2026-12-17T00:00:00Z",
+  "derived_from": [
+    "defect-0cc128004a03b714",
+    "patch-zlib-1eb7682f84",
+    "patch-verdict-5afebe86679b04c8"
+  ],
+  "defect_id": "defect-0cc128004a03b714",
+  "selected_patch_id": "patch-zlib-1eb7682f84",
+  "selected_verdict_id": "patch-verdict-5afebe86679b04c8",
+  "rationale": "Selected zlib-complete-fix-1eb7682f84 (PASS_FORMALLY_PROVED, churn=5 lines, tokens=0) ahead of 0 other accepted candidate(s).",
+  "ranked_candidates": [
+    {
+      "rank": 1,
+      "patch_id": "patch-zlib-1eb7682f84",
+      "patch_label": "zlib-complete-fix-1eb7682f84",
+      "verdict": "PASS_FORMALLY_PROVED",
+      "diff_churn": 5,
+      "tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+# Draft Reference Coordinator Workflow aligned with MIT Lincoln Lab's public Issue #648
+# design proposal (https://github.com/ossf/oss-crs/issues/648).
+# Note: MIT LL's `crs-coordinator-tools` fork is private as of Dec 2026, so this file
+# documents the proposed `crs-coordinate.yaml` phase DAG (NOT parsed by `CRSComposeConfig`).
+# Typed record JSON Schemas are exported in `schemas/coordinator_v1/*.schema.json`.
+
+version: 1
+target:
+  source: ./benchmarks/real_cves/mongoose-http-header-bounds
+  language: c
+
+crs:
+  crs-verified-remediator:
+    cpus: 2
+    memory: 6G
+    llm_budget: 20
+    mcp_servers: [verify_mcp]
+    source: { local_path: . }
+    additional_env:
+      REMEDIATOR_MODE: "formal-cbmc-lldb"
+      CRS_COORDINATOR_ROLE: "patch"
+  crs-patch-validation:
+    cpus: 2
+    memory: 4G
+    source: { local_path: . }
+    additional_env:
+      REMEDIATOR_MODE: "validator-guided"
+      CRS_COORDINATOR_ROLE: "patch-validation"
+      CBMC_SLICE_MODE: "sliced"
+      CHECK_TEST_IDENTITY: "true"
+      DIFFERENTIAL_REATTACK: "true"
+  crs-patch-selection:
+    cpus: 1
+    memory: 1G
+    source: { local_path: . }
+    additional_env:
+      REMEDIATOR_MODE: "validator-guided"
+      CRS_COORDINATOR_ROLE: "patch-selection"
+
+phases:
+  - { name: sort-bugs, built_in: route }
+  - { name: patch, crs: [crs-verified-remediator], time: 10m, max_parallel: 2 }
+  - { name: check, crs: [crs-patch-validation], time: 5m, max_parallel: 2 }
+  - { name: choose, crs: [crs-patch-selection] }
+
+loops:
+  patch_retry: 1
+
+routing:
+  rules:
+    - { has: crash, label: [TP, TP-trivial, unjudged], to: patch }
+    - { has: crash, label: false-positive, to: close }
+    - { has: finding, label: [sarif-310-bridged], to: patch }
+    - { has: finding, verdict: NOT_REACHABLE, to: close }
+
+verdict:
+  fail_on: [TP, TP-trivial, unjudged]

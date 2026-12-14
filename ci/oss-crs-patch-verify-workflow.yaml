@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: MIT
+# Reference GitHub Actions workflow complementing `ossf/oss-crs-actions`
+# (which currently bundles only `crs-bug-finding-claude-code` with zero patch-validation workflow).
+# Security posture: runs ONLY on trusted `workflow_dispatch` / `schedule` (never untrusted fork
+# `pull_request_target`), pins every Action by full verified commit SHA, enforces default
+# read-only `contents: read`, and passes all user inputs via `env:` (no shell interpolation).
+
+name: OSS-CRS Verified Patch Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_id:
+        description: "Pinned remediation target ID (e.g. mongoose-http-header-bounds)"
+        required: true
+        default: "mongoose-http-header-bounds"
+      compose_file:
+        description: "Compose profile (standalone fits 4-vCPU runners; 3arm profiles need 8 vCPUs)"
+        required: true
+        default: "crs/compose/standalone.compose.yaml"
+
+permissions:
+  contents: read
+
+jobs:
+  preflight-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      INPUT_TARGET_ID: ${{ inputs.target_id }}
+      INPUT_COMPOSE_FILE: ${{ inputs.compose_file }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install native C verification toolchain (clang + cbmc)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang cbmc lldb
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c7f87aa956e4c323abf06d5dec078e358f6b4d04 # v6.0.0
+        with:
+          enable-cache: true
+
+      - name: Campaign-health preflight (guard against 0G memory, cpuset overflow, overlap, missing models)
+        run: |
+          uv sync --all-groups
+          uv run oss-crs-eval preflight --compose "${INPUT_COMPOSE_FILE}"
+
+      - name: Run unit test suite and calibrated oracle audit
+        run: |
+          uv run pytest
+          mkdir -p /tmp/oss-crs-ci-out
+          uv run oss-crs-eval audit-calibrated --out-dir /tmp/oss-crs-ci-out
+          uv run oss-crs-eval audit-real-cves --out-file "/tmp/oss-crs-ci-out/${INPUT_TARGET_ID}-audit.json"
+
+      - name: Verify committed results SHA-256 manifest
+        run: |
+          uv run oss-crs-eval verify-manifest --results-dir results
+
+      - name: Upload #648 typed patch-verdict & selection records
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: oss-crs-patch-verdicts-${{ inputs.target_id }}
+          path: |
+            /tmp/oss-crs-ci-out/calibrated_oracle_audit.json
+            /tmp/oss-crs-ci-out/*-audit.json
+            results/coordinator_sample_records/
+            results/sarif/

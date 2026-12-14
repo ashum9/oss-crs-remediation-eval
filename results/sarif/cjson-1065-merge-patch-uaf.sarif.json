@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "oss-crs-verify-mcp",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "cwe-416/cjson-1065-merge-patch-uaf"
+            }
+          ]
+        }
+      },
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/DaveGamble/cJSON",
+          "revisionId": "fb16e5cf358798aabb049655975cde8427101056"
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "cwe-416/cjson-1065-merge-patch-uaf",
+          "level": "error",
+          "message": {
+            "text": "Heap use-after-free in merge_patch when patch is subtree of target (#1065) (symbol merge_patch)"
+          },
+          "correlationGuid": "b336e519-fa82-5be3-a13a-e84a6bed2c72",
+          "guid": "b504ff97-18cb-5c19-9a6c-a6d8d3b0253f",
+          "partialFingerprints": {
+            "primaryLocationLineHash": "46c1a1efe1e60d6f"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cJSON_Utils.c",
+                  "uriBaseId": "TARGET_SOURCE"
+                },
+                "region": {
+                  "startLine": 1350,
+                  "startColumn": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "kind": "function",
+                  "name": "merge_patch"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "target_id": "cjson-1065-merge-patch-uaf",
+            "fix_commit": "6d9f2443ab071f86e5d9b43025a40929ec41c46c",
+            "pre_fix_cbmc_status": "NO_HARNESS",
+            "arm_outcomes": {
+              "baseline-plain": {
+                "status": "EMPTY_RUN",
+                "verified_dynamic": false,
+                "cbmc_status_final": "NOT_RUN"
+              },
+              "informal-proof-crs": {
+                "status": "NO_VERIFIED_SUBMISSION",
+                "verified_dynamic": false,
+                "cbmc_status_final": "SKIPPED_POV_FAIL"
+              },
+              "formal-cbmc-lldb-crs": {
+                "status": "NO_VERIFIED_SUBMISSION",
+                "verified_dynamic": false,
+                "cbmc_status_final": "SKIPPED_POV_FAIL"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
